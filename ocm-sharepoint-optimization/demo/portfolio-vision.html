@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCM Transformation Vision - Before & After</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://tilda.cc/tilda-font/tilda-sans/tilda-sans.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'TildaSans', 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: #111111;
+            min-height: 100vh;
+        }
+
+        /* Hero Section */
+        .hero-header {
+            background: linear-gradient(135deg, #000000, #1a1a1a, #2a2a2a);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(10px) rotate(240deg); }
+        }
+
+        .hero-header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-header p {
+            font-size: 24px;
+            opacity: 0.9;
+            font-weight: 400;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            padding: 60px 40px;
+            text-align: center;
+            border-bottom: 1px solid #444444;
+        }
+
+        .intro-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+
+        .intro-section p {
+            font-size: 20px;
+            color: #cccccc;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Comparison Headers */
+        .comparison-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #1a1a1a;
+            border-bottom: 1px solid #444444;
+        }
+
+        .current-header, .future-header {
+            padding: 40px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
+            color: #ffffff;
+        }
+
+        .current-header {
+            border-right: 1px solid #444444;
+            border-bottom: 3px solid #888888;
+        }
+
+        .future-header {
+            border-bottom: 3px solid #ffffff;
+        }
+
+        /* Layer Comparison */
+        .layer-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid #444444;
+            position: relative;
+            align-items: start;
+        }
+
+        .current-section, .future-section {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .current-section {
+            background: #1a1a1a;
+            border-right: 1px solid #444444;
+        }
+
+        .future-section {
+            background: #222222;
+        }
+
+        .layer-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .layer-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffffff, #e0e0e0);
+            color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        /* Screenshot Containers */
+        .screenshot-container {
+            background: #000000;
+            border: 2px solid #888888;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            position: relative;
+            width: 100%;
+        }
+
+        .screenshot-container::before {
+            content: "Current Process";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #888888;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 5;
+        }
+
+        .dashboard-container {
+            background: #000000;
+            border: 2px solid #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .dashboard-container::before {
+            content: "Future Platform";
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #ffffff;
+            color: #000000;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 5;
+        }
+
+        .dashboard-container:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255, 255, 255, 0.2);
+        }
+
+        .screenshot-container img,
+        .dashboard-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        /* Placeholder Styling */
+        .screenshot-placeholder {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
+            border: 2px dashed #666666;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #cccccc;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .placeholder-icon {
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+
+        .placeholder-text {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-top: 12px;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
+            border-left: 4px solid #888888;
+            padding: 24px;
+            margin-top: 24px;
+            border-radius: 8px;
+        }
+
+        .future-section .info-box {
+            border-left-color: #ffffff;
+            background: linear-gradient(135deg, #3a3a3a, #4a4a4a);
+        }
+
+        .info-box h4 {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-box li {
+            color: #cccccc;
+            font-size: 15px;
+            margin-bottom: 8px;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .current-section .info-box li::before {
+            content: "—";
+            color: #888888;
+            font-weight: bold;
+            font-size: 18px;
+            position: absolute;
+            left: 0;
+        }
+
+        .future-section .info-box li::before {
+            content: "✓";
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 16px;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Transformation Arrow */
+        .transformation-arrow {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #ffffff, #e0e0e0);
+            color: #000000;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+            z-index: 10;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .transformation-arrow:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 12px 32px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .summary-section h2 {
+            font-size: 40px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 32px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
+            border: 1px solid #444444;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .summary-card:hover {
+            border-color: #ffffff;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ffffff, #e0e0e0);
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+        }
+
+        .summary-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .summary-description {
+            color: #cccccc;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 48px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 20px 40px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'TildaSans', 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ffffff, #e0e0e0);
+            color: #000000;
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #e0e0e0, #cccccc);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: #ffffff;
+            color: #000000;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .comparison-header,
+            .layer-comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .current-section,
+            .future-section {
+                padding: 30px;
+            }
+
+            .hero-header {
+                padding: 50px 24px;
+            }
+
+            .hero-header h1 {
+                font-size: 36px;
+            }
+
+            .transformation-arrow {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Header -->
+        <div class="hero-header">
+            <h1>OCM Platform Transformation</h1>
+            <p>From Manual Processes to Intelligent Integration</p>
+        </div>
+
+        <!-- Intro Section -->
+        <div class="intro-section">
+            <h2>The Transformation Journey</h2>
+            <p>Evolving from disconnected, manual OCM reporting to an integrated, real-time intelligence platform that scales from activity-level tracking to executive portfolio visibility.</p>
+        </div>
+
+        <!-- Comparison Headers -->
+        <div class="comparison-header">
+            <div class="current-header">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; margin-right: 12px;">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                </svg>
+                CURRENT STATE - Manual Process
+            </div>
+            <div class="future-header">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; margin-right: 12px;">
+                    <rect x="4" y="4" width="16" height="16" rx="2"/>
+                    <rect x="9" y="9" width="6" height="6"/>
+                </svg>
+                FUTURE STATE - Integrated Platform
+            </div>
+        </div>
+
+        <!-- Layer 1 Comparison -->
+        <div class="layer-comparison">
+            <div class="transformation-arrow">→</div>
+            <div class="current-section">
+                <div class="layer-title">
+                    <div class="layer-number">1</div>
+                    Portfolio Level - Current Process
+                </div>
+                <div class="screenshot-container">
+                    <img src="https://neelathia.github.io/ocm-sharepoint-optimization/images/portfolio-powerpoint.png" alt="Current Portfolio Process" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="screenshot-placeholder" style="display: none;">
+                        <div class="placeholder-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <rect x="7" y="7" width="3" height="9"/>
+                                <rect x="14" y="7" width="3" height="5"/>
+                            </svg>
+                        </div>
+                        <div>Current Process Screenshot</div>
+                        <div class="placeholder-text">Portfolio Summary Process<br>(Image 6 from uploads)</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h4>Current Challenges</h4>
+                    <ul>
+                        <li>Manual process updates every week</li>
+                        <li>Static data with no real-time insights</li>
+                        <li>No drill-down capabilities</li>
+                        <li>Time-intensive status compilation</li>
+                        <li>Limited executive visibility</li>
+                        <li>Disconnected project information</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="future-section">
+                <div class="layer-title">
+                    <div class="layer-number">1</div>
+                    Portfolio Level - Integrated Platform
+                </div>
+                <div class="dashboard-container" onclick="showPortfolioDemo()">
+                    <img src="https://neelathia.github.io/ocm-sharepoint-optimization/images/portfolio-dashboard.png" alt="Integrated Portfolio Platform" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="screenshot-placeholder" style="display: none;">
+                        <div class="placeholder-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                <line x1="8" y1="21" x2="16" y2="21"/>
+                                <line x1="12" y1="17" x2="12" y2="21"/>
+                            </svg>
+                        </div>
+                        <div>Platform Screenshot</div>
+                        <div class="placeholder-text">Portfolio Dashboard<br>(Image 5 from uploads)</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h4>Future Benefits</h4>
+                    <ul>
+                        <li>Real-time portfolio visibility</li>
+                        <li>Automated data aggregation</li>
+                        <li>Executive-level insights</li>
+                        <li>Drill-down capabilities</li>
+                        <li>Predictive analytics</li>
+                        <li>Integrated project intelligence</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Layer 2 Comparison -->
+        <div class="layer-comparison">
+            <div class="transformation-arrow">→</div>
+            <div class="current-section">
+                <div class="layer-title">
+                    <div class="layer-number">2</div>
+                    Project Level - Current Process
+                </div>
+                <div class="screenshot-container">
+                    <img src="https://neelathia.github.io/ocm-sharepoint-optimization/images/project-gantt.png" alt="Current Project Process" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="screenshot-placeholder" style="display: none;">
+                        <div class="placeholder-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                <polyline points="3.27,6.96 12,12.01 20.73,6.96"/>
+                                <line x1="12" y1="22.08" x2="12" y2="12"/>
+                            </svg>
+                        </div>
+                        <div>Current Process Screenshot</div>
+                        <div class="placeholder-text">Project Timeline Process<br>(Image 7 from uploads)</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h4>Current Challenges</h4>
+                    <ul>
+                        <li>Disconnected from actual progress</li>
+                        <li>No stakeholder engagement data</li>
+                        <li>Manual risk assessment</li>
+                        <li>Limited phase visibility</li>
+                        <li>No automated alerts</li>
+                        <li>Static timeline views</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="future-section">
+                <div class="layer-title">
+                    <div class="layer-number">2</div>
+                    Project Level - Integrated Hub
+                </div>
+                <div class="dashboard-container" onclick="showProjectDemo()">
+                    <img src="https://neelathia.github.io/ocm-sharepoint-optimization/images/project-hub.png" alt="Integrated Project Hub" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="screenshot-placeholder" style="display: none;">
+                        <div class="placeholder-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <line x1="10" y1="9" x2="8" y2="9"/>
+                            </svg>
+                        </div>
+                        <div>Platform Screenshot</div>
+                        <div class="placeholder-text">Project Hub<br>(Image 8 from uploads)</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h4>Future Benefits</h4>
+                    <ul>
+                        <li>Live project status tracking</li>
+                        <li>Integrated stakeholder data</li>
+                        <li>Automated risk monitoring</li>
+                        <li>Phase-level drill-down</li>
+                        <li>Real-time alerts</li>
+                        <li>Dynamic progress visualization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Layer 3 Comparison -->
+        <div class="layer-comparison">
+            <div class="transformation-arrow">→</div>
+            <div class="current-section">
+                <div class="layer-title">
+                    <div class="layer-number">3</div>
+                    Phase Level - Current Process
+                </div>
+                <div class="screenshot-container">
+                    <img src="https://neelathia.github.io/ocm-sharepoint-optimization/images/phase-checklist.png" alt="Current Phase Process" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="screenshot-placeholder" style="display: none;">
+                        <div class="placeholder-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div>Current Process Screenshot</div>
+                        <div class="placeholder-text">Phase Activities Process<br>(Image 3 from uploads)</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h4>Current Challenges</h4>
+                    <ul>
+                        <li>Manual progress tracking</li>
+                        <li>No automated metrics</li>
+                        <li>Limited team collaboration</li>
+                        <li>Disconnected artifacts</li>
+                        <li>No activity-level visibility</li>
+                        <li>Static deliverable management</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="future-section">
+                <div class="layer-title">
+                    <div class="layer-number">3</div>
+                    Phase Level - Management Hub
+                </div>
+                <div class="dashboard-container" onclick="showPhaseDemo()">
+                    <img src="https://neelathia.github.io/ocm-sharepoint-optimization/images/phase-management.png" alt="Integrated Phase Hub" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="screenshot-placeholder" style="display: none;">
+                        <div class="placeholder-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                        </div>
+                        <div>Platform Screenshot</div>
+                        <div class="placeholder-text">Phase Management Hub<br>(Image 4 from uploads)</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h4>Future Benefits</h4>
+                    <ul>
+                        <li>Automated progress tracking</li>
+                        <li>Live engagement metrics</li>
+                        <li>Team collaboration tools</li>
+                        <li>Activity-level drill-down</li>
+                        <li>Integrated artifacts</li>
+                        <li>Dynamic deliverable management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Layer 4 Comparison -->
+        <div class="layer-comparison">
+            <div class="transformation-arrow">→</div>
+            <div class="current-section">
+                <div class="layer-title">
+                    <div class="layer-number">4</div>
+                    Activity Level - Current Process
+                </div>
+                <div class="screenshot-container">
+                    <img src="https://neelathia.github.io/ocm-sharepoint-optimization/images/activity-tracking.png" alt="Current Activity Process" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="screenshot-placeholder" style="display: none;">
+                        <div class="placeholder-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 12l2 2 4-4"/>
+                                <path d="M21 12c-1-3-4-6-9-6s-8 3-9 6c1 3 4 6 9 6s8-3 9-6z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </div>
+                        <div>Current Process Screenshot</div>
+                        <div class="placeholder-text">Activity Tracking Process<br>(Email/Spreadsheet example)</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h4>Current Challenges</h4>
+                    <ul>
+                        <li>Disconnected activity tracking</li>
+                        <li>No automated data collection</li>
+                        <li>Limited deliverable management</li>
+                        <li>Manual progress reporting</li>
+                        <li>No system integration</li>
+                        <li>Time-intensive updates</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="future-section">
+                <div class="layer-title">
+                    <div class="layer-number">4</div>
+                    Activity Level - Intelligent Tracking
+                </div>
+                <div class="dashboard-container" onclick="showActivityDemo()">
+                    <img src="https://neelathia.github.io/ocm-sharepoint-optimization/images/activity-detail.png" alt="Intelligent Activity Platform" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="screenshot-placeholder" style="display: none;">
+                        <div class="placeholder-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                            </svg>
+                        </div>
+                        <div>Platform Screenshot</div>
+                        <div class="placeholder-text">Activity Intelligence Hub<br>(Image 1 from uploads)</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h4>Future Benefits</h4>
+                    <ul>
+                        <li>Automated progress tracking</li>
+                        <li>System data integration</li>
+                        <li>Digital deliverable management</li>
+                        <li>Real-time quality metrics</li>
+                        <li>Seamless team collaboration</li>
+                        <li>Intelligent status updates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary-section">
+            <h2>Transformation Impact Summary</h2>
+            <p style="font-size: 20px; color: #cccccc; margin-bottom: 24px;">
+                Moving from manual, disconnected OCM management to an intelligent, integrated platform
+            </p>
+            
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="10,8 16,12 10,16"/>
+                        </svg>
+                    </div>
+                    <div class="summary-title">90% Time Reduction</div>
+                    <div class="summary-description">
+                        Automated data collection and reporting eliminates manual updates and status compilation
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="summary-title">Real-Time Visibility</div>
+                    <div class="summary-description">
+                        Executive dashboard provides instant portfolio insights with drill-down to activity level
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="summary-title">Seamless Integration</div>
+                    <div class="summary-description">
+                        Connected 4-layer architecture ensures data flows automatically from activities to executive view
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                    <div class="summary-title">Predictive Analytics</div>
+                    <div class="summary-description">
+                        AI-driven insights predict risks and recommend interventions before issues become critical
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h2>Ready to Transform OCM Management?</h2>
+            <p>Experience the future of organizational change management with our integrated 4-layer platform</p>
+            
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary" onclick="launchDemo()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        <rect x="9" y="9" width="6" height="6"/>
+                    </svg>
+                    Launch Interactive Demo
+                </a>
+                <a href="#" class="btn btn-secondary" onclick="viewImplementation()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                    </svg>
+                    View Implementation Plan
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interactive demo functions
+        function showPortfolioDemo() {
+            alert('Portfolio Dashboard Demo\n\nThis would launch the executive portfolio dashboard showing:\n\n• Real-time project health scores\n• Automated risk alerts\n• Cross-project analytics\n• Predictive insights\n• Drill-down capabilities to any project');
+        }
+
+        function showProjectDemo() {
+            alert('Project Hub Demo\n\nThis would open the project hub featuring:\n\n• Live stakeholder engagement metrics\n• Phase progression tracking\n• Automated risk monitoring\n• Training completion analytics\n• Phase-level drill-down access');
+        }
+
+        function showPhaseDemo() {
+            alert('Phase Management Demo\n\nThis would display the phase management with:\n\n• Activity progress automation\n• Team collaboration tools\n• Engagement rate tracking\n• Artifact management\n• Activity-level visibility');
+        }
+
+        function showActivityDemo() {
+            alert('Activity Tracking Demo\n\nThis would show individual activity management including:\n\n• Automated progress tracking\n• Quality score monitoring\n• System integrations\n• Deliverable management\n• Real-time status updates');
+        }
+
+        function launchDemo() {
+            alert('Launching Full Platform Demo\n\nThis would start an interactive walkthrough of the complete 4-layer OCM platform, showing the seamless navigation from executive portfolio down to individual activities.');
+        }
+
+        function viewImplementation() {
+            alert('Implementation Roadmap\n\nThis would open the detailed implementation plan showing:\n\n• Phase-by-phase rollout strategy\n• Technical requirements\n• Change management approach\n• Timeline and milestones\n• Resource requirements');
+        }
+
+        // Enhanced hover effects
+        document.querySelectorAll('.dashboard-container').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+                this.style.boxShadow = '0 20px 60px rgba(255, 255, 255, 0.2)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.boxShadow = '0 8px 32px rgba(255, 255, 255, 0.1)';
+            });
+        });
+
+        // Add click effects to transformation arrows
+        document.querySelectorAll('.transformation-arrow').forEach(arrow => {
+            arrow.addEventListener('click', function() {
+                this.style.transform = 'translate(-50%, -50%) scale(1.1)';
+                setTimeout(() => {
+                    this.style.transform = 'translate(-50%, -50%) scale(1)';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
