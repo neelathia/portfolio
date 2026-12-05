@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stakeholder Analysis & Mapping - Activity Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://tilda.cc/tilda-font/tilda-sans/tilda-sans.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'TildaSans', 'Inter', sans-serif;
+            background: #fafbfc;
+            line-height: 1.4;
+        }
+
+        /* SharePoint Header */
+        .sp-header {
+            background: #1a1a1a;
+            color: white;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .sp-waffle {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .sp-title {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .sp-search {
+            margin-left: auto;
+            width: 440px;
+            height: 32px;
+            background: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0 12px;
+            font-size: 14px;
+            font-family: 'TildaSans', 'Inter', sans-serif;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: white;
+            padding: 8px 40px;
+            border-bottom: 1px solid #e8ecef;
+            font-size: 13px;
+            color: #4a4a4a;
+        }
+
+        .breadcrumb a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: white;
+            padding: 24px 40px;
+            border-bottom: 1px solid #e8ecef;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .page-icon {
+            width: 48px;
+            height: 48px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .header-content h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .header-content p {
+            color: #4a4a4a;
+            font-size: 16px;
+        }
+
+        .header-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .header-btn {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'TildaSans', 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .header-btn:hover {
+            background: #333333;
+        }
+
+        .header-btn.secondary {
+            background: transparent;
+            color: #1a1a1a;
+            border: 1px solid #e8ecef;
+        }
+
+        .header-btn.secondary:hover {
+            background: #f8f9fa;
+        }
+
+        /* Activity Status Bar */
+        .activity-status {
+            background: linear-gradient(135deg, #1a1a1a, #333333);
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-label {
+            font-size: 12px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 40px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 32px;
+        }
+
+        /* Content Area */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .content-panel {
+            background: white;
+            border: 1px solid #e8ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .panel-header {
+            background: #1a1a1a;
+            color: white;
+            padding: 16px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-icon {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .panel-content {
+            padding: 24px;
+        }
+
+        /* Objectives List */
+        .objectives-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .objective-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: #f8f9fa;
+            border: 1px solid #e8ecef;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .objective-item:hover {
+            background: #ffffff;
+            border-color: #1a1a1a;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .objective-number {
+            width: 24px;
+            height: 24px;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .objective-text {
+            color: #4a4a4a;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Tasks Grid */
+        .tasks-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .task-card {
+            background: #f8f9fa;
+            border: 1px solid #e8ecef;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .task-card:hover {
+            background: #ffffff;
+            border-color: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .task-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .task-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-complete {
+            background: #e8f5e8;
+            color: #28a745;
+        }
+
+        .status-progress {
+            background: #fff3e0;
+            color: #fd7e14;
+        }
+
+        .status-planned {
+            background: #f8f9fa;
+            color: #1a1a1a;
+            border: 1px solid #e8ecef;
+        }
+
+        .task-description {
+            font-size: 14px;
+            color: #4a4a4a;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .task-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .task-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: #666666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            font-size: 13px;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .task-progress {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: #e8ecef;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-high {
+            background: linear-gradient(90deg, #1a1a1a, #333333);
+        }
+
+        .progress-medium {
+            background: linear-gradient(90deg, #4a4a4a, #666666);
+        }
+
+        .progress-percentage {
+            font-size: 11px;
+            font-weight: 600;
+            color: #1a1a1a;
+            min-width: 32px;
+        }
+
+        /* Stakeholder Matrix */
+        .matrix-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .matrix-quadrant {
+            background: #f8f9fa;
+            border: 1px solid #e8ecef;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .matrix-quadrant:hover {
+            background: #ffffff;
+            border-color: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .quadrant-title {
+            font-size: 12px;
+            color: #666666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .quadrant-count {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .quadrant-description {
+            font-size: 11px;
+            color: #4a4a4a;
+        }
+
+        /* Sidebar Widgets */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar-widget {
+            background: white;
+            border: 1px solid #e8ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .widget-header {
+            background: #1a1a1a;
+            color: white;
+            padding: 16px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .widget-content {
+            padding: 20px;
+        }
+
+        /* Team Members */
+        .team-member {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .team-member:last-child {
+            border-bottom: none;
+        }
+
+        .member-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #1a1a1a, #333333);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .member-role {
+            font-size: 11px;
+            color: #4a4a4a;
+        }
+
+        /* Deliverables */
+        .deliverable-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .deliverable-checkbox {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #e8ecef;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #28a745;
+        }
+
+        .deliverable-checkbox.complete {
+            background: #e8f5e8;
+            border-color: #28a745;
+        }
+
+        .deliverable-checkbox.partial {
+            background: #fff3e0;
+            border-color: #fd7e14;
+            color: #fd7e14;
+        }
+
+        .deliverable-text {
+            color: #4a4a4a;
+        }
+
+        .deliverable-text.complete {
+            text-decoration: line-through;
+            color: #666666;
+        }
+
+        /* Timeline */
+        .timeline-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-date {
+            min-width: 60px;
+            font-size: 11px;
+            color: #666666;
+            font-weight: 600;
+        }
+
+        .timeline-content {
+            flex: 1;
+            font-size: 12px;
+            color: #4a4a4a;
+            line-height: 1.4;
+        }
+
+        .timeline-title {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        /* Document Links */
+        .document-link {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 13px;
+            display: block;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.2s ease;
+        }
+
+        .document-link:last-child {
+            border-bottom: none;
+        }
+
+        .document-link:hover {
+            color: #333333;
+            background: #f8f9fa;
+            margin: 0 -20px;
+            padding: 8px 20px;
+        }
+
+        /* Metrics */
+        .metrics-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: #4a4a4a;
+        }
+
+        .metric-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .metric-value.success {
+            color: #28a745;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .activity-status {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .matrix-container {
+                grid-template-columns: 1fr;
+            }
+
+            .task-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SharePoint Header -->
+    <div class="sp-header">
+        <svg class="sp-waffle" viewBox="0 0 20 20" fill="currentColor">
+            <rect x="1" y="1" width="4" height="4"/>
+            <rect x="7" y="1" width="4" height="4"/>
+            <rect x="13" y="1" width="4" height="4"/>
+            <rect x="1" y="7" width="4" height="4"/>
+            <rect x="7" y="7" width="4" height="4"/>
+            <rect x="13" y="7" width="4" height="4"/>
+            <rect x="1" y="13" width="4" height="4"/>
+            <rect x="7" y="13" width="4" height="4"/>
+            <rect x="13" y="13" width="4" height="4"/>
+        </svg>
+        <div class="sp-title">SharePoint</div>
+        <input type="text" class="sp-search" placeholder="Search this site">
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="#" onclick="goToPortfolio()">OCM Portfolio Dashboard</a> > 
+        <a href="#" onclick="goToProject()">Coupa Implementation</a> > 
+        <a href="#" onclick="goToPhase()">Stakeholder Management</a> > 
+        Stakeholder Analysis & Mapping
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="header-top">
+            <div class="page-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </div>
+            <div class="header-content">
+                <h1>Stakeholder Analysis & Mapping</h1>
+                <p>Comprehensive identification and analysis of all stakeholders affected by Coupa implementation</p>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7,10 12,15 17,10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Export Register
+                </button>
+                <button class="header-btn secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z"/>
+                        <path d="M19 4H15a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+                    </svg>
+                    Task List
+                </button>
+                <button class="header-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23,4 23,10 17,10"/>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                    </svg>
+                    Update Status
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Status -->
+    <div class="activity-status">
+        <div class="status-item">
+            <div>
+                <div class="status-label">Activity Progress</div>
+                <div class="status-value">100% Complete</div>
+            </div>
+        </div>
+        <div class="status-item">
+            <div>
+                <div class="status-label">Tasks Completed</div>
+                <div class="status-value">5 of 5</div>
+            </div>
+        </div>
+        <div class="status-item">
+            <div>
+                <div class="status-label">Stakeholders Identified</div>
+                <div class="status-value">47 Total</div>
+            </div>
+        </div>
+        <div class="status-item">
+            <div>
+                <div class="status-label">High Influence</div>
+                <div class="status-value">12 Stakeholders</div>
+            </div>
+        </div>
+        <div class="status-item">
+            <div>
+                <div class="status-label">Activity Owner</div>
+                <div class="status-value">Lisa Park</div>
+            </div>
+        </div>
+        <div class="status-item">
+            <div>
+                <div class="status-label">Duration</div>
+                <div class="status-value">2 Weeks</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Activity Objectives -->
+            <div class="content-panel">
+                <div class="panel-header">
+                    <svg class="section-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M8 12l2 2 4-4"/>
+                    </svg>
+                    Activity Objectives
+                </div>
+                <div class="panel-content">
+                    <ul class="objectives-list">
+                        <li class="objective-item">
+                            <div class="objective-number">1</div>
+                            <div class="objective-text">Identify all internal and external stakeholders who will be impacted by or can influence the Coupa implementation project across all business units and geographic locations</div>
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-number">2</div>
+                            <div class="objective-text">Analyze stakeholder interests, influence levels, and potential impact on project success through structured interviews and assessment frameworks</div>
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-number">3</div>
+                            <div class="objective-text">Create comprehensive stakeholder register with detailed contact information, roles, departments, and engagement preferences</div>
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-number">4</div>
+                            <div class="objective-text">Develop influence-interest matrix to categorize stakeholders and prioritize engagement efforts based on their power and interest levels</div>
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-number">5</div>
+                            <div class="objective-text">Document stakeholder expectations, concerns, and success criteria to inform communication and engagement strategies</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Task Breakdown -->
+            <div class="content-panel">
+                <div class="panel-header">
+                    <svg class="section-icon" viewBox="0 0 24 24">
+                        <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z"/>
+                        <path d="M19 4H15a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+                    </svg>
+                    Task Breakdown & Progress
+                </div>
+                <div class="panel-content">
+                    <div class="tasks-grid">
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-title">Stakeholder Identification Workshop</div>
+                                <div class="task-status status-complete">Complete</div>
+                            </div>
+                            <div class="task-description">
+                                Conducted comprehensive brainstorming sessions with project team and key business users to identify all potential stakeholders across departments, organizational levels, and external parties.
+                            </div>
+                            <div class="task-details">
+                                <div class="task-detail">
+                                    <div class="detail-label">Owner</div>
+                                    <div class="detail-value">Lisa Park</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Duration</div>
+                                    <div class="detail-value">2 Days</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Completed</div>
+                                    <div class="detail-value">Jan 15, 2025</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Participants</div>
+                                    <div class="detail-value">8 Team Members</div>
+                                </div>
+                            </div>
+                            <div class="task-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-high" style="width: 100%"></div>
+                                </div>
+                                <span class="progress-percentage">100%</span>
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-title">Stakeholder Interview Campaign</div>
+                                <div class="task-status status-complete">Complete</div>
+                            </div>
+                            <div class="task-description">
+                                Conducted one-on-one interviews with 47 identified stakeholders to understand their roles, interests, concerns, and expectations regarding the Coupa implementation.
+                            </div>
+                            <div class="task-details">
+                                <div class="task-detail">
+                                    <div class="detail-label">Owner</div>
+                                    <div class="detail-value">Mike Rodriguez</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Duration</div>
+                                    <div class="detail-value">5 Days</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Completed</div>
+                                    <div class="detail-value">Jan 22, 2025</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Interviews</div>
+                                    <div class="detail-value">47 Completed</div>
+                                </div>
+                            </div>
+                            <div class="task-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-high" style="width: 100%"></div>
+                                </div>
+                                <span class="progress-percentage">100%</span>
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-title">Influence-Interest Matrix Development</div>
+                                <div class="task-status status-complete">Complete</div>
+                            </div>
+                            <div class="task-description">
+                                Analyzed collected interview data to plot stakeholders on influence-interest matrix, categorizing them into appropriate quadrants for targeted engagement strategies.
+                            </div>
+                            <div class="task-details">
+                                <div class="task-detail">
+                                    <div class="detail-label">Owner</div>
+                                    <div class="detail-value">Sarah Chen</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Duration</div>
+                                    <div class="detail-value">3 Days</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Completed</div>
+                                    <div class="detail-value">Jan 25, 2025</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Quadrants</div>
+                                    <div class="detail-value">4 Categories</div>
+                                </div>
+                            </div>
+                            <div class="task-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-high" style="width: 100%"></div>
+                                </div>
+                                <span class="progress-percentage">100%</span>
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-title">Stakeholder Register Creation</div>
+                                <div class="task-status status-complete">Complete</div>
+                            </div>
+                            <div class="task-description">
+                                Compiled comprehensive stakeholder register database with detailed contact information, organizational roles, departments, influence levels, and communication preferences.
+                            </div>
+                            <div class="task-details">
+                                <div class="task-detail">
+                                    <div class="detail-label">Owner</div>
+                                    <div class="detail-value">Anna Thompson</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Duration</div>
+                                    <div class="detail-value">2 Days</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Completed</div>
+                                    <div class="detail-value">Jan 27, 2025</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Records</div>
+                                    <div class="detail-value">47 Profiles</div>
+                                </div>
+                            </div>
+                            <div class="task-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-high" style="width: 100%"></div>
+                                </div>
+                                <span class="progress-percentage">100%</span>
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-title">Analysis Report & Recommendations</div>
+                                <div class="task-status status-complete">Complete</div>
+                            </div>
+                            <div class="task-description">
+                                Prepared comprehensive analysis report summarizing findings, stakeholder categorization, engagement strategy recommendations, and risk mitigation approaches.
+                            </div>
+                            <div class="task-details">
+                                <div class="task-detail">
+                                    <div class="detail-label">Owner</div>
+                                    <div class="detail-value">Lisa Park</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Duration</div>
+                                    <div class="detail-value">3 Days</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Completed</div>
+                                    <div class="detail-value">Jan 30, 2025</div>
+                                </div>
+                                <div class="task-detail">
+                                    <div class="detail-label">Pages</div>
+                                    <div class="detail-value">24 Page Report</div>
+                                </div>
+                            </div>
+                            <div class="task-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-high" style="width: 100%"></div>
+                                </div>
+                                <span class="progress-percentage">100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stakeholder Matrix Results -->
+            <div class="content-panel">
+                <div class="panel-header">
+                    <svg class="section-icon" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <rect x="7" y="7" width="3" height="9"/>
+                        <rect x="14" y="7" width="3" height="5"/>
+                    </svg>
+                    Stakeholder Influence-Interest Matrix Results
+                </div>
+                <div class="panel-content">
+                    <div class="matrix-container">
+                        <div class="matrix-quadrant">
+                            <div class="quadrant-title">High Interest / High Influence</div>
+                            <div class="quadrant-count">12</div>
+                            <div class="quadrant-description">Manage Closely - Key Decision Makers</div>
+                        </div>
+                        <div class="matrix-quadrant">
+                            <div class="quadrant-title">High Interest / Low Influence</div>
+                            <div class="quadrant-count">18</div>
+                            <div class="quadrant-description">Keep Informed - Active Supporters</div>
+                        </div>
+                        <div class="matrix-quadrant">
+                            <div class="quadrant-title">Low Interest / High Influence</div>
+                            <div class="quadrant-count">8</div>
+                            <div class="quadrant-description">Keep Satisfied - Potential Blockers</div>
+                        </div>
+                        <div class="matrix-quadrant">
+                            <div class="quadrant-title">Low Interest / Low Influence</div>
+                            <div class="quadrant-count">9</div>
+                            <div class="quadrant-description">Monitor - Minimal Engagement</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Activity Team -->
+            <div class="sidebar-widget">
+                <div class="widget-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    Activity Team
+                </div>
+                <div class="widget-content">
+                    <div class="team-member">
+                        <div class="member-avatar">LP</div>
+                        <div class="member-info">
+                            <div class="member-name">Lisa Park</div>
+                            <div class="member-role">Activity Lead</div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">MR</div>
+                        <div class="member-info">
+                            <div class="member-name">Mike Rodriguez</div>
+                            <div class="member-role">Business Analyst</div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">SC</div>
+                        <div class="member-info">
+                            <div class="member-name">Sarah Chen</div>
+                            <div class="member-role">Change Manager</div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">AT</div>
+                        <div class="member-info">
+                            <div class="member-name">Anna Thompson</div>
+                            <div class="member-role">Project Coordinator</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Deliverables -->
+            <div class="sidebar-widget">
+                <div class="widget-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10,9 9,9 8,9"/>
+                    </svg>
+                    Key Deliverables
+                </div>
+                <div class="widget-content">
+                    <div class="deliverable-item">
+                        <div class="deliverable-checkbox complete">✓</div>
+                        <div class="deliverable-text complete">Stakeholder Identification List</div>
+                    </div>
+                    <div class="deliverable-item">
+                        <div class="deliverable-checkbox complete">✓</div>
+                        <div class="deliverable-text complete">Interview Notes & Findings</div>
+                    </div>
+                    <div class="deliverable-item">
+                        <div class="deliverable-checkbox complete">✓</div>
+                        <div class="deliverable-text complete">Influence-Interest Matrix</div>
+                    </div>
+                    <div class="deliverable-item">
+                        <div class="deliverable-checkbox complete">✓</div>
+                        <div class="deliverable-text complete">Stakeholder Register Database</div>
+                    </div>
+                    <div class="deliverable-item">
+                        <div class="deliverable-checkbox complete">✓</div>
+                        <div class="deliverable-text complete">Analysis Report & Recommendations</div>
+                    </div>
+                    <div class="deliverable-item">
+                        <div class="deliverable-checkbox complete">✓</div>
+                        <div class="deliverable-text complete">Engagement Strategy Framework</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Timeline -->
+            <div class="sidebar-widget">
+                <div class="widget-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12,6 12,12 16,14"/>
+                    </svg>
+                    Activity Timeline
+                </div>
+                <div class="widget-content">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Jan 15</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Workshop Kickoff</div>
+                            Stakeholder identification workshop completed
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Jan 17</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Interview Launch</div>
+                            Began stakeholder interview campaign
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Jan 22</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Interviews Complete</div>
+                            All 47 stakeholder interviews finished
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Jan 25</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Matrix Development</div>
+                            Influence-interest matrix completed
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Jan 27</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Register Complete</div>
+                            Stakeholder register database finalized
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Jan 30</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Report Delivered</div>
+                            Final analysis report submitted
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Metrics -->
+            <div class="sidebar-widget">
+                <div class="widget-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    Activity Metrics
+                </div>
+                <div class="widget-content">
+                    <div class="metrics-row">
+                        <span class="metric-label">Total Budget:</span>
+                        <span class="metric-value">$28K</span>
+                    </div>
+                    <div class="metrics-row">
+                        <span class="metric-label">Actual Spend:</span>
+                        <span class="metric-value">$26.5K</span>
+                    </div>
+                    <div class="metrics-row">
+                        <span class="metric-label">Hours Logged:</span>
+                        <span class="metric-value">186 hrs</span>
+                    </div>
+                    <div class="metrics-row">
+                        <span class="metric-label">Interview Rate:</span>
+                        <span class="metric-value">100%</span>
+                    </div>
+                    <div class="metrics-row">
+                        <span class="metric-label">Quality Score:</span>
+                        <span class="metric-value success">Excellent</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents & Links -->
+            <div class="sidebar-widget">
+                <div class="widget-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                    </svg>
+                    Documents & Links
+                </div>
+                <div class="widget-content">
+                    <a href="#" onclick="openDocument('register')" class="document-link">📊 Stakeholder Register.xlsx</a>
+                    <a href="#" onclick="openDocument('matrix')" class="document-link">📈 Influence-Interest Matrix.pptx</a>
+                    <a href="#" onclick="openDocument('report')" class="document-link">📋 Analysis Report.docx</a>
+                    <a href="#" onclick="openDocument('interviews')" class="document-link">🎤 Interview Notes Folder</a>
+                    <a href="#" onclick="openDocument('templates')" class="document-link">📝 Interview Templates</a>
+                    <a href="#" onclick="openDocument('photos')" class="document-link">📷 Workshop Photos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToPortfolio() {
+            alert('🔗 Navigating to OCM Portfolio Dashboard\n\nReturning to enterprise-wide project overview.');
+        }
+
+        function goToProject() {
+            alert('🔗 Navigating to Coupa Implementation Project Page\n\nReturning to project-level overview with all OCM phases.');
+        }
+
+        function goToPhase() {
+            alert('🔗 Navigating to Stakeholder Management Phase\n\nReturning to phase-level overview with all activities.');
+        }
+
+        function openDocument(docType) {
+            const documents = {
+                'register': 'Opening Stakeholder Register (Excel)\n\nComplete database of 47 stakeholders with:\n• Contact information\n• Organizational details\n• Influence/Interest ratings\n• Communication preferences\n• Engagement history',
+                'matrix': 'Opening Influence-Interest Matrix (PowerPoint)\n\nVisual mapping showing:\n• Stakeholder positioning\n• Quadrant classifications\n• Engagement strategies\n• Priority rankings',
+                'report': 'Opening Analysis Report (Word)\n\n24-page comprehensive report including:\n• Executive summary\n• Methodology\n• Findings and insights\n• Risk assessment\n• Recommendations',
+                'interviews': 'Opening Interview Notes Folder\n\nContains:\n• Individual interview transcripts\n• Summary findings\n• Key quotes and insights\n• Action items identified',
+                'templates': 'Opening Interview Templates\n\nStandardized templates for:\n• Interview questions\n• Assessment criteria\n• Rating scales\n• Documentation formats',
+                'photos': 'Opening Workshop Photos\n\nVisual documentation of:\n• Stakeholder mapping session\n• Team collaboration\n• Whiteboard outcomes\n• Participant engagement'
+            };
+
+            alert(`📄 ${documents[docType]}`);
+        }
+
+        // Header button functionality
+        document.querySelectorAll('.header-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const action = this.textContent.trim();
+                if (action.includes('Export Register')) {
+                    alert('📊 Exporting Stakeholder Register\n\nDownloading comprehensive stakeholder database in Excel format with:\n• All 47 stakeholder profiles\n• Contact information\n• Influence/Interest ratings\n• Department mappings\n• Communication preferences');
+                } else if (action.includes('Task List')) {
+                    alert('📋 Opening Task List View\n\nDetailed task breakdown showing:\n• All 5 completed tasks\n• Task dependencies\n• Resource assignments\n• Completion dates\n• Quality metrics\n• Lessons learned');
+                } else if (action.includes('Update Status')) {
+                    alert('📝 Opening Status Update Form\n\nUpdate options:\n• Task completion status\n• Resource utilization\n• Budget actuals\n• Issue escalations\n• Next steps planning\n• Stakeholder feedback');
+                }
+            });
+        });
+
+        // Matrix quadrant click handlers
+        document.querySelectorAll('.matrix-quadrant').forEach(quadrant => {
+            quadrant.addEventListener('click', function() {
+                const title = this.querySelector('.quadrant-title').textContent;
+                const count = this.querySelector('.quadrant-count').textContent;
+                
+                let stakeholderList = '';
+                if (title.includes('High Interest / High Influence')) {
+                    stakeholderList = '\n\nKey Stakeholders:\n• Jennifer Walsh (CPO)\n• Robert Taylor (AP Manager)\n• Maria Kowalski (Regional Lead)\n• David Johnson (Manufacturing Dir)\n• 8 others...';
+                } else if (title.includes('High Interest / Low Influence')) {
+                    stakeholderList = '\n\nEngaged Users:\n• Department coordinators\n• Power users\n• Site representatives\n• Process owners\n• Subject matter experts';
+                } else if (title.includes('Low Interest / High Influence')) {
+                    stakeholderList = '\n\nInfluential but Distant:\n• Executive committee members\n• Department heads\n• Regional directors\n• IT leadership';
+                } else {
+                    stakeholderList = '\n\nMinimal Engagement:\n• End users\n• Administrative staff\n• Support functions\n• External consultants';
+                }
+
+                alert(`📊 ${title}\n\n${count} Stakeholders identified${stakeholderList}\n\nClick to view detailed stakeholder list and engagement strategies.`);
+            });
+        });
+
+        // Task card click handlers
+        document.querySelectorAll('.task-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.task-title').textContent;
+                alert(`📋 Opening Task Details: ${title}\n\nView detailed information including:\n• Task specifications\n• Work breakdown\n• Resource assignments\n• Dependencies\n• Deliverables\n• Quality criteria\n• Lessons learned`);
+            });
+        });
+
+        // Enhanced hover effects for interactive elements
+        document.querySelectorAll('.task-card, .matrix-quadrant, .objective-item').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px) scale(1.02)';
+            });
+            
+            element.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Animate progress bars on load
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.progress-fill').forEach((bar, index) => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, index * 150 + 500);
+            });
+        });
+
+        // Search functionality
+        document.querySelector('.sp-search').addEventListener('focus', function() {
+            this.placeholder = 'Search stakeholder data, documents, and analysis...';
+        });
+
+        document.querySelector('.sp-search').addEventListener('blur', function() {
+            this.placeholder = 'Search this site';
+        });
+    </script>
+</body>
+</html>

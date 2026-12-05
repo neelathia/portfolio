@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCM Portfolio Dashboard - Solenis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://tilda.cc/tilda-font/tilda-sans/tilda-sans.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'TildaSans', 'Inter', sans-serif;
+            background: #fafbfc;
+            line-height: 1.4;
+        }
+
+        /* SharePoint Header */
+        .sp-header {
+            background: #1a1a1a;
+            color: white;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .sp-waffle {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .sp-title {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .sp-search {
+            margin-left: auto;
+            width: 440px;
+            height: 32px;
+            background: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0 12px;
+            font-size: 14px;
+            font-family: 'TildaSans', 'Inter', sans-serif;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: white;
+            padding: 24px 40px;
+            border-bottom: 1px solid #e8ecef;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .page-icon {
+            width: 48px;
+            height: 48px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .header-content h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .header-content p {
+            color: #4a4a4a;
+            font-size: 16px;
+        }
+
+        .header-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .header-btn {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'TildaSans', 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .header-btn:hover {
+            background: #333333;
+        }
+
+        .header-btn.secondary {
+            background: transparent;
+            color: #1a1a1a;
+            border: 1px solid #e8ecef;
+        }
+
+        .header-btn.secondary:hover {
+            background: #f8f9fa;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 40px;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .kpi-card {
+            background: white;
+            border: 1px solid #e8ecef;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #1a1a1a, #333333);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-color: #1a1a1a;
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .kpi-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-trend {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 12px;
+        }
+
+        .trend-up {
+            background: #e8f5e8;
+            color: #28a745;
+        }
+
+        .trend-down {
+            background: #ffebee;
+            color: #dc3545;
+        }
+
+        .trend-stable {
+            background: #fff3e0;
+            color: #fd7e14;
+        }
+
+        .kpi-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+
+        .kpi-description {
+            font-size: 12px;
+            color: #666666;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        /* Project Status Table */
+        .projects-section {
+            background: white;
+            border: 1px solid #e8ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .section-header {
+            background: #1a1a1a;
+            color: white;
+            padding: 16px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-icon {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .projects-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .projects-table th {
+            background: #f8f9fa;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            color: #4a4a4a;
+            text-transform: uppercase;
+            border-bottom: 1px solid #e8ecef;
+        }
+
+        .projects-table td {
+            padding: 16px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        .projects-table tr:hover {
+            background: #f8f9fa;
+            cursor: pointer;
+        }
+
+        .project-name {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .project-manager {
+            color: #4a4a4a;
+            font-size: 12px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-planning {
+            background: #e8f5e8;
+            color: #28a745;
+        }
+
+        .status-execution {
+            background: #fff3e0;
+            color: #fd7e14;
+        }
+
+        .status-sustainment {
+            background: #f8f9fa;
+            color: #1a1a1a;
+        }
+
+        .status-risk {
+            background: #ffebee;
+            color: #dc3545;
+        }
+
+        .progress-bar {
+            width: 80px;
+            height: 6px;
+            background: #e8ecef;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-high {
+            background: linear-gradient(90deg, #1a1a1a, #333333);
+        }
+
+        .progress-medium {
+            background: linear-gradient(90deg, #4a4a4a, #666666);
+        }
+
+        .progress-low {
+            background: linear-gradient(90deg, #dc3545, #fd7e14);
+        }
+
+        /* Alerts Section */
+        .alerts-section {
+            background: white;
+            border: 1px solid #e8ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            margin-bottom: 24px;
+        }
+
+        .alert-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alert-item:last-child {
+            border-bottom: none;
+        }
+
+        .alert-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .alert-high {
+            background: #ffebee;
+            color: #dc3545;
+        }
+
+        .alert-medium {
+            background: #fff3e0;
+            color: #fd7e14;
+        }
+
+        .alert-low {
+            background: #e8f5e8;
+            color: #28a745;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 2px;
+        }
+
+        .alert-description {
+            font-size: 12px;
+            color: #4a4a4a;
+        }
+
+        /* Phase Matrix */
+        .phase-matrix {
+            background: white;
+            border: 1px solid #e8ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .matrix-row {
+            display: flex;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .matrix-row:last-child {
+            border-bottom: none;
+        }
+
+        .matrix-label {
+            width: 140px;
+            padding: 16px;
+            background: #f8f9fa;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            border-right: 1px solid #e8ecef;
+        }
+
+        .matrix-progress {
+            flex: 1;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .matrix-bar {
+            flex: 1;
+            height: 10px;
+            background: #e8ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .matrix-percentage {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            min-width: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 20px;
+            }
+
+            .dashboard-grid,
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SharePoint Header -->
+    <div class="sp-header">
+        <svg class="sp-waffle" viewBox="0 0 20 20" fill="currentColor">
+            <rect x="1" y="1" width="4" height="4"/>
+            <rect x="7" y="1" width="4" height="4"/>
+            <rect x="13" y="1" width="4" height="4"/>
+            <rect x="1" y="7" width="4" height="4"/>
+            <rect x="7" y="7" width="4" height="4"/>
+            <rect x="13" y="7" width="4" height="4"/>
+            <rect x="1" y="13" width="4" height="4"/>
+            <rect x="7" y="13" width="4" height="4"/>
+            <rect x="13" y="13" width="4" height="4"/>
+        </svg>
+        <div class="sp-title">SharePoint</div>
+        <input type="text" class="sp-search" placeholder="Search this site">
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="header-top">
+            <div class="page-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <rect x="7" y="7" width="3" height="9"/>
+                    <rect x="14" y="7" width="3" height="5"/>
+                </svg>
+            </div>
+            <div class="header-content">
+                <h1>OCM Portfolio Dashboard</h1>
+                <p>Enterprise-wide organizational change management oversight and strategic insights</p>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7,10 12,15 17,10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Export Report
+                </button>
+                <button class="header-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23,4 23,10 17,10"/>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                    </svg>
+                    Refresh Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- KPI Grid -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-title">Active Projects</div>
+                    <div class="kpi-trend trend-up">↗ +2</div>
+                </div>
+                <div class="kpi-number">12</div>
+                <div class="kpi-description">Across all business units</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-title">Avg OCM Readiness</div>
+                    <div class="kpi-trend trend-up">↗ 5%</div>
+                </div>
+                <div class="kpi-number">78%</div>
+                <div class="kpi-description">Portfolio-wide average</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-title">High Risk Projects</div>
+                    <div class="kpi-trend trend-down">↘ -1</div>
+                </div>
+                <div class="kpi-number" style="color: #dc3545;">2</div>
+                <div class="kpi-description">Requiring immediate attention</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-title">Training Completion</div>
+                    <div class="kpi-trend trend-up">↗ 8%</div>
+                </div>
+                <div class="kpi-number">67%</div>
+                <div class="kpi-description">Across all active training</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-title">Stakeholder Engagement</div>
+                    <div class="kpi-trend trend-stable">→ 0%</div>
+                </div>
+                <div class="kpi-number">84%</div>
+                <div class="kpi-description">Average response rate</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-title">Budget Variance</div>
+                    <div class="kpi-trend trend-up">↗ 2%</div>
+                </div>
+                <div class="kpi-number" style="color: #28a745;">+3%</div>
+                <div class="kpi-description">Under budget portfolio-wide</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Projects Section -->
+            <div class="projects-section">
+                <div class="section-header">
+                    <svg class="section-icon" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    Active OCM Projects
+                </div>
+                <table class="projects-table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Phase</th>
+                            <th>Progress</th>
+                            <th>Risk</th>
+                            <th>Manager</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr onclick="openProject('coupa')">
+                            <td>
+                                <div class="project-name">Coupa Implementation</div>
+                                <div class="project-manager">Procurement Platform</div>
+                            </td>
+                            <td><span class="status-badge status-execution">Execution</span></td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-high" style="width: 72%"></div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-risk">High</span></td>
+                            <td>Sarah Chen</td>
+                        </tr>
+                        <tr onclick="openProject('salesforce')">
+                            <td>
+                                <div class="project-name">Salesforce Migration</div>
+                                <div class="project-manager">CRM Modernization</div>
+                            </td>
+                            <td><span class="status-badge status-planning">Planning</span></td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-medium" style="width: 45%"></div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-execution">Medium</span></td>
+                            <td>Mike Rodriguez</td>
+                        </tr>
+                        <tr onclick="openProject('sap-upgrade')">
+                            <td>
+                                <div class="project-name">SAP S/4HANA Upgrade</div>
+                                <div class="project-manager">ERP Modernization</div>
+                            </td>
+                            <td><span class="status-badge status-execution">Execution</span></td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-high" style="width: 89%"></div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-planning">Low</span></td>
+                            <td>Lisa Park</td>
+                        </tr>
+                        <tr onclick="openProject('workday')">
+                            <td>
+                                <div class="project-name">Workday HCM</div>
+                                <div class="project-manager">HR Digital Transformation</div>
+                            </td>
+                            <td><span class="status-badge status-sustainment">Sustainment</span></td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-high" style="width: 94%"></div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-planning">Low</span></td>
+                            <td>James Wilson</td>
+                        </tr>
+                        <tr onclick="openProject('o365')">
+                            <td>
+                                <div class="project-name">Microsoft 365 Rollout</div>
+                                <div class="project-manager">Collaboration Platform</div>
+                            </td>
+                            <td><span class="status-badge status-execution">Execution</span></td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-medium" style="width: 56%"></div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-execution">Medium</span></td>
+                            <td>Anna Thompson</td>
+                        </tr>
+                        <tr onclick="openProject('analytics')">
+                            <td>
+                                <div class="project-name">Power BI Analytics</div>
+                                <div class="project-manager">Data & Analytics Platform</div>
+                            </td>
+                            <td><span class="status-badge status-planning">Planning</span></td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-low" style="width: 23%"></div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-risk">High</span></td>
+                            <td>David Kumar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Alerts Section -->
+            <div>
+                <div class="alerts-section">
+                    <div class="section-header">
+                        <svg class="section-icon" viewBox="0 0 24 24">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        Priority Alerts
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-icon alert-high">!</div>
+                        <div class="alert-content">
+                            <div class="alert-title">Coupa Training Delays</div>
+                            <div class="alert-description">15% behind schedule, stakeholder resistance in Procurement</div>
+                        </div>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-icon alert-high">!</div>
+                        <div class="alert-content">
+                            <div class="alert-title">Power BI Scope Changes</div>
+                            <div class="alert-description">Requirements expansion may impact OCM timeline</div>
+                        </div>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-icon alert-medium">?</div>
+                        <div class="alert-content">
+                            <div class="alert-title">M365 Adoption Rates</div>
+                            <div class="alert-description">Teams usage below target in Manufacturing</div>
+                        </div>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-icon alert-low">✓</div>
+                        <div class="alert-content">
+                            <div class="alert-title">SAP Go-Live Success</div>
+                            <div class="alert-description">94% user adoption achieved, sustainment on track</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-matrix">
+                    <div class="section-header">
+                        <svg class="section-icon" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        OCM Phase Completion Matrix
+                    </div>
+                    <div class="matrix-row">
+                        <div class="matrix-label">Assessment</div>
+                        <div class="matrix-progress">
+                            <div class="matrix-bar">
+                                <div class="progress-fill progress-high" style="width: 92%"></div>
+                            </div>
+                            <div class="matrix-percentage">92%</div>
+                        </div>
+                    </div>
+                    <div class="matrix-row">
+                        <div class="matrix-label">Planning</div>
+                        <div class="matrix-progress">
+                            <div class="matrix-bar">
+                                <div class="progress-fill progress-high" style="width: 87%"></div>
+                            </div>
+                            <div class="matrix-percentage">87%</div>
+                        </div>
+                    </div>
+                    <div class="matrix-row">
+                        <div class="matrix-label">Execution</div>
+                        <div class="matrix-progress">
+                            <div class="matrix-bar">
+                                <div class="progress-fill progress-medium" style="width: 68%"></div>
+                            </div>
+                            <div class="matrix-percentage">68%</div>
+                        </div>
+                    </div>
+                    <div class="matrix-row">
+                        <div class="matrix-label">Sustainment</div>
+                        <div class="matrix-progress">
+                            <div class="matrix-bar">
+                                <div class="progress-fill progress-low" style="width: 34%"></div>
+                            </div>
+                            <div class="matrix-percentage">34%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Project navigation - Updated for our demo hierarchy
+        function openProject(projectId) {
+            if (projectId === 'coupa') {
+                // Navigate to our actual project page
+                window.location.href = './project-page.html';
+                return;
+            }
+            
+            const projects = {
+                'salesforce': 'Salesforce Migration Project Landing Page',
+                'sap-upgrade': 'SAP S/4HANA Upgrade Project Landing Page',
+                'workday': 'Workday HCM Project Landing Page',
+                'o365': 'Microsoft 365 Rollout Project Landing Page',
+                'analytics': 'Power BI Analytics Project Landing Page'
+            };
+            
+            alert(`🔗 Navigating to: ${projects[projectId]}\n\nThis would show:\n• Project-specific OCM status\n• Phase progress details\n• Stakeholder engagement metrics\n• Risk mitigation plans\n• Communication timelines`);
+        }
+
+        // Animate progress bars on load
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.progress-fill').forEach((bar, index) => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, index * 100 + 500);
+            });
+        });
+
+        // KPI card interactions
+        document.querySelectorAll('.kpi-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.kpi-title').textContent;
+                alert(`📊 Drilling down into: ${title}\n\nDetailed analytics would include:\n• Trend analysis over time\n• Project-by-project breakdown\n• Contributing factors\n• Predictive insights\n• Recommended actions`);
+            });
+        });
+
+        // Header button functionality
+        document.querySelectorAll('.header-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const action = this.textContent.trim();
+                if (action.includes('Export')) {
+                    alert('📊 Generating Executive Portfolio Report\n\nExporting:\n• KPI summary and trends\n• Project status matrix\n• Risk assessment\n• Resource allocation\n• Strategic recommendations');
+                } else if (action.includes('Refresh')) {
+                    alert('🔄 Refreshing real-time data from all project sources...\n\nUpdating:\n• Project progress metrics\n• Stakeholder engagement rates\n• Training completion status\n• Risk assessments\n• Budget variance calculations');
+                }
+            });
+        });
+
+        // Add hover effects to table rows
+        document.querySelectorAll('.projects-table tr').forEach(row => {
+            if (row.onclick) {
+                row.style.cursor = 'pointer';
+            }
+        });
+
+        // Enhanced hover effects for cards
+        document.querySelectorAll('.kpi-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
