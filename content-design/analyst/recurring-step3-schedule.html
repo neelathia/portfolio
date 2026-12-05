@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Recurring Payment - Step 3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Truist Trio', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.5;
+            color: #1a1a1a;
+            background: #f8f9fa;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 375px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            padding: 0;
+        }
+        
+        .main-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-align: center;
+            padding: 20px 16px 0 16px;
+            margin-bottom: 0;
+        }
+        
+        .step-progress {
+            background: #f8f9fa;
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+        }
+        
+        .step-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .step-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .step-dot.active {
+            background: #663399;
+            color: white;
+        }
+        
+        .step-dot.completed {
+            background: #10b981;
+            color: white;
+        }
+        
+        .step-dot.inactive {
+            background: #e5e7eb;
+            color: #9ca3af;
+        }
+        
+        .step-connector {
+            width: 32px;
+            height: 2px;
+            background: #e5e7eb;
+        }
+        
+        .step-connector.completed {
+            background: #10b981;
+        }
+        
+        .step-text {
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .header {
+            background: white;
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #663399;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background-color 0.2s ease;
+        }
+        
+        .back-btn:hover {
+            background: #faf8ff;
+        }
+        
+        .header-content {
+            flex: 1;
+        }
+        
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .content {
+            padding: 24px 16px;
+        }
+        
+        .payee-summary {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .payee-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 24px;
+            background: #663399;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .payee-info {
+            flex: 1;
+        }
+        
+        .payee-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 2px;
+        }
+        
+        .payee-detail {
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .frequency-section {
+            margin-bottom: 32px;
+            position: relative;
+        }
+        
+        .frequency-dropdown {
+            position: relative;
+            margin-bottom: 24px;
+        }
+        
+        .frequency-select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 16px;
+            font-size: 16px;
+            color: #374151;
+            background: white;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            appearance: none;
+            cursor: pointer;
+        }
+        
+        .frequency-select:focus {
+            outline: none;
+            border-color: #663399;
+            box-shadow: 0 0 0 3px rgba(102, 51, 153, 0.1);
+        }
+        
+        .dropdown-arrow {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #9ca3af;
+        }
+        
+        .date-fields {
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .date-field {
+            margin-bottom: 16px;
+        }
+        
+        .field-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        
+        .required {
+            color: #ef4444;
+        }
+        
+        .date-input-container {
+            position: relative;
+        }
+        
+        .date-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 16px;
+            font-size: 16px;
+            color: #374151;
+            background: white;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        
+        .date-input:focus {
+            outline: none;
+            border-color: #663399;
+            box-shadow: 0 0 0 3px rgba(102, 51, 153, 0.1);
+        }
+        
+        .ending-options {
+            margin-bottom: 32px;
+            position: relative;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        
+        .radio-option:hover {
+            background: #f9fafb;
+        }
+        
+        .radio-option.selected {
+            border-color: #663399;
+            background: #faf8ff;
+        }
+        
+        .radio-input {
+            margin-right: 12px;
+            accent-color: #663399;
+        }
+        
+        .radio-label {
+            font-size: 14px;
+            color: #374151;
+            cursor: pointer;
+        }
+        
+        .end-date-field {
+            margin-left: 24px;
+            margin-top: 12px;
+        }
+        
+        .custom-warning {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .warning-icon {
+            color: #3b82f6;
+            font-size: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .warning-text {
+            font-size: 14px;
+            color: #1e40af;
+            font-weight: 500;
+        }
+        
+        .continue-btn {
+            width: 100%;
+            background: #663399;
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            margin-bottom: 80px;
+            position: relative;
+        }
+        
+        .continue-btn:hover {
+            background: #553288;
+        }
+        
+        .continue-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .continue-btn.demo-ready {
+            animation: button-pulse 2s infinite;
+        }
+
+        @keyframes button-pulse {
+            0%, 100% { 
+                box-shadow: 0 0 0 0 rgba(102, 51, 153, 0.4);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 0 10px rgba(102, 51, 153, 0);
+                transform: scale(1.02);
+            }
+        }
+
+        /* Content Design Hotspots */
+        .content-hotspot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            animation: content-pulse 2s infinite;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        @keyframes content-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .content-tooltip {
+            position: absolute;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            max-width: 320px;
+            z-index: 1002;
+            border: 2px solid #3b82f6;
+            display: none;
+        }
+
+        .content-tooltip::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border: 10px solid transparent;
+        }
+
+        .content-tooltip.arrow-left::before {
+            border-right-color: #3b82f6;
+            left: -22px;
+            top: 20px;
+        }
+
+        .content-tooltip.arrow-right::before {
+            border-left-color: #3b82f6;
+            right: -22px;
+            top: 20px;
+        }
+
+        .content-tooltip.arrow-bottom::before {
+            border-top-color: #3b82f6;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .content-tooltip::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border: 8px solid transparent;
+        }
+
+        .content-tooltip.arrow-left::after {
+            border-right-color: white;
+            left: -16px;
+            top: 22px;
+        }
+
+        .content-tooltip.arrow-right::after {
+            border-left-color: white;
+            right: -16px;
+            top: 22px;
+        }
+
+        .content-tooltip.arrow-bottom::after {
+            border-top-color: white;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .content-header {
+            font-size: 16px;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .content-text {
+            font-size: 14px;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+
+        .content-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .content-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            border: none;
+        }
+
+        .content-btn.next {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .content-btn.next:hover {
+            background: #2563eb;
+        }
+
+        .content-btn.skip {
+            background: #f3f4f6;
+            color: #1a1a1a;
+        }
+
+        .content-btn.skip:hover {
+            background: #e5e7eb;
+        }
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: demo-bounce 1.5s infinite;
+            border: 2px solid white;
+            z-index: 10;
+        }
+
+        @keyframes demo-bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Phase indicator */
+        .phase-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #3b82f6;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 1003;
+            display: none;
+        }
+
+        .hotspot-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            display: none;
+            backdrop-filter: blur(2px);
+        }
+
+        .hotspot-highlight {
+            position: relative;
+            z-index: 1001;
+            animation: hotspot-pulse 2s infinite;
+        }
+
+        @keyframes hotspot-pulse {
+            0%, 100% { 
+                box-shadow: 0 0 0 0 rgba(102, 51, 153, 0.4);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 0 15px rgba(102, 51, 153, 0);
+                transform: scale(1.02);
+            }
+        }
+
+        .tour-tooltip {
+            position: absolute;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            max-width: 280px;
+            z-index: 1002;
+            border: 2px solid #663399;
+            display: none;
+        }
+
+        .tour-tooltip::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border: 10px solid transparent;
+            border-bottom-color: #663399;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tour-tooltip::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border: 8px solid transparent;
+            border-bottom-color: white;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tour-header {
+            font-size: 16px;
+            font-weight: 700;
+            color: #663399;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tour-content {
+            font-size: 14px;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+
+        .tour-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .tour-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            border: none;
+        }
+
+        .tour-btn.primary {
+            background: #663399;
+            color: white;
+        }
+
+        .tour-btn.primary:hover {
+            background: #553288;
+        }
+
+        .tour-btn.secondary {
+            background: #f3f4f6;
+            color: #1a1a1a;
+        }
+
+        .tour-btn.secondary:hover {
+            background: #e5e7eb;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 640px) {
+            .title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-title">Schedule Recurring Payment</h1>
+        
+        <div class="step-progress">
+            <div class="step-visual">
+                <div class="step-dot completed">✓</div>
+                <div class="step-connector completed"></div>
+                <div class="step-dot completed">✓</div>
+                <div class="step-connector completed"></div>
+                <div class="step-dot active">3</div>
+                <div class="step-connector"></div>
+                <div class="step-dot inactive">4</div>
+                <div class="step-connector"></div>
+                <div class="step-dot inactive">5</div>
+            </div>
+            <div class="step-text">Step 3 of 5 • Setup frequency</div>
+            <div class="content-hotspot" id="hotspot-2" onclick="showContentTooltip(2)" style="top: 15px; right: 20px;">2</div>
+        </div>
+        
+        <div class="header">
+            <button class="back-btn" onclick="history.back()">‹</button>
+            <div class="header-content">
+                <h2 class="title">How often would you like to pay?</h2>
+                <div class="content-hotspot" id="hotspot-1" onclick="showContentTooltip(1)" style="top: 5px; right: -30px;">1</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="payee-summary">
+                <div class="payee-avatar">DP</div>
+                <div class="payee-info">
+                    <div class="payee-name">Downtown Property</div>
+                    <div class="payee-detail">Office Rent • Truist ****2341</div>
+                </div>
+            </div>
+            
+            <div class="frequency-section">
+                <div class="frequency-dropdown" id="frequency-dropdown">
+                    <select class="frequency-select" id="frequencySelect">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="biweekly">Every 2 weeks</option>
+                        <option value="monthly" selected>Monthly</option>
+                        <option value="quarterly">Quarterly</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                    <div class="dropdown-arrow">▼</div>
+                    <div class="demo-indicator" style="display: none;">!</div>
+                </div>
+                <div class="content-hotspot" id="hotspot-3" onclick="showContentTooltip(3)" style="top: 10px; right: -30px;">3</div>
+            </div>
+            
+            <div class="date-fields" id="dateFields">
+                <div class="date-field" id="startDateField">
+                    <label class="field-label" for="startDate">
+                        Starting <span class="required">*</span>
+                    </label>
+                    <div class="date-input-container">
+                        <input type="date" class="date-input" id="startDate" required>
+                    </div>
+                </div>
+                <div class="content-hotspot" id="hotspot-4" onclick="showContentTooltip(4)" style="top: 15px; right: -30px;">4</div>
+                
+                <div class="date-field hidden" id="sendDateField">
+                    <label class="field-label" for="sendDate">
+                        Send on <span class="required">*</span>
+                    </label>
+                    <div class="date-input-container">
+                        <input type="date" class="date-input" id="sendDate">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ending-options" id="endingOptions">
+                <label class="field-label">
+                    Ending <span class="required">*</span>
+                </label>
+                <div class="radio-group">
+                    <div class="radio-option selected" data-value="continue">
+                        <input type="radio" name="endOption" value="continue" class="radio-input" checked>
+                        <span class="radio-label">Continue until canceled</span>
+                    </div>
+                    <div class="radio-option" data-value="specific">
+                        <input type="radio" name="endOption" value="specific" class="radio-input">
+                        <span class="radio-label">On specific date</span>
+                    </div>
+                    <div class="end-date-field hidden" id="endDateField">
+                        <div class="date-input-container">
+                            <input type="date" class="date-input" id="endDate">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="custom-warning hidden" id="customWarning" style="position: relative;">
+                <div class="warning-icon">⚠️</div>
+                <div class="warning-text">
+                    Need a custom schedule? Allow 2–3 extra days for approval and processing.
+                </div>
+                <div class="content-hotspot" id="hotspot-5" onclick="showContentTooltip(5)" style="top: 15px; right: -30px; display: none; z-index: 200;">5</div>
+            </div>
+            
+            <button class="continue-btn" id="continueBtn" onclick="continueToStep4()">
+                Continue
+                <div class="demo-indicator" id="continue-indicator" style="display: none;">!</div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Phase Indicator -->
+    <div class="phase-indicator" id="phase-indicator"></div>
+
+    <!-- Hotspot Overlay -->
+    <div class="hotspot-overlay" id="hotspot-overlay"></div>
+
+    <!-- Tour Tooltips -->
+    <div class="tour-tooltip" id="frequency-tooltip">
+        <div class="tour-header">
+            <span>📅</span>
+            <span>Workflow Demo</span>
+        </div>
+        <div class="tour-content">
+            <strong>Monthly</strong> is perfect for office rent. Now let's complete the workflow by keeping this selection.
+        </div>
+        <div class="tour-actions">
+            <button class="tour-btn secondary" onclick="closeTour()">Skip</button>
+            <button class="tour-btn primary" onclick="confirmMonthly()">Keep Monthly</button>
+        </div>
+    </div>
+
+    <div class="tour-tooltip" id="continue-tooltip">
+        <div class="tour-header">
+            <span>✨</span>
+            <span>Next: Approval Setup</span>
+        </div>
+        <div class="tour-content">
+            Perfect! Now continue to set up who needs to approve this payment before it's sent.
+        </div>
+        <div class="tour-actions">
+            <button class="tour-btn primary" onclick="proceedToApprovers()">Continue to Approvers</button>
+        </div>
+    </div>
+    
+    <script>
+        let selectedFrequency = 'monthly';
+        let selectedEndOption = 'continue';
+        let currentContentStep = 0;
+        let isInDemoPhase = false;
+        
+        // Auto-start content design review when page loads
+        window.addEventListener('load', function() {
+            setTimeout(startContentReview, 2000);
+        });
+
+        function startContentReview() {
+            document.getElementById('phase-indicator').style.display = 'block';
+            document.getElementById('phase-indicator').textContent = 'Phase 1: Content Design Review';
+            showContentTooltip(1);
+        }
+
+        function showContentTooltip(step) {
+            // Hide all existing tooltips
+            document.querySelectorAll('.content-tooltip').forEach(tooltip => {
+                tooltip.style.display = 'none';
+            });
+            
+            currentContentStep = step;
+            
+            // Create and show content tooltip for current step
+            const hotspot = document.getElementById(`hotspot-${step}`);
+            if (!hotspot) return;
+            
+            // Remove existing tooltip if it exists
+            const existingTooltip = document.getElementById(`content-tooltip-${step}`);
+            if (existingTooltip) {
+                existingTooltip.remove();
+            }
+            
+            // Create new tooltip
+            const tooltip = document.createElement('div');
+            tooltip.id = `content-tooltip-${step}`;
+            tooltip.className = 'content-tooltip';
+            tooltip.innerHTML = getContentTooltipHTML(step);
+            
+            document.body.appendChild(tooltip);
+            
+            // Position tooltip
+            const rect = hotspot.getBoundingClientRect();
+            const tooltipWidth = 320;
+            
+            if (step === 2) {
+                // Position to the left of hotspot
+                tooltip.style.left = `${rect.left - tooltipWidth - 20}px`;
+                tooltip.style.top = `${rect.top - 20}px`;
+                tooltip.classList.add('arrow-right');
+            } else {
+                // Position to the right of hotspot
+                tooltip.style.left = `${rect.right + 20}px`;
+                tooltip.style.top = `${rect.top - 20}px`;
+                tooltip.classList.add('arrow-left');
+            }
+            
+            tooltip.style.display = 'block';
+            
+            // Scroll to ensure visibility
+            hotspot.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function getContentTooltipHTML(step) {
+            const content = {
+                1: {
+                    icon: '💬',
+                    title: 'Content Design: Clear Headlines',
+                    text: 'Notice how the question "How often would you like to pay?" is direct and conversational. This reduces cognitive load and guides users naturally through the decision.',
+                    actions: `
+                        <button class="content-btn skip" onclick="nextContentStep()">Next</button>
+                        <button class="content-btn next" onclick="skipToDemo()">Skip to Demo</button>
+                    `
+                },
+                2: {
+                    icon: '🎯',
+                    title: 'Content Design: Progress Clarity',
+                    text: 'The step indicator shows clear progress (Step 3 of 5) with visual completion states. Users always know where they are and how much remains.',
+                    actions: `
+                        <button class="content-btn skip" onclick="nextContentStep()">Next</button>
+                        <button class="content-btn next" onclick="skipToDemo()">Skip to Demo</button>
+                    `
+                },
+                3: {
+                    icon: '⚡',
+                    title: 'Content Design: Smart Defaults',
+                    text: 'Monthly is pre-selected because it\'s perfect for rent payments. The dropdown shows contextually relevant options like "Every 2 weeks" instead of technical terms.',
+                    actions: `
+                        <button class="content-btn skip" onclick="nextContentStep()">Next</button>
+                        <button class="content-btn next" onclick="skipToDemo()">Skip to Demo</button>
+                    `
+                },
+                4: {
+                    icon: '📅',
+                    title: 'Content Design: Adaptive Fields',
+                    text: 'The form adapts based on frequency selection. For daily payments, it shows "Send on" instead of "Starting" - the language matches the user\'s mental model.',
+                    actions: `
+                        <button class="content-btn skip" onclick="nextContentStep()">Next</button>
+                        <button class="content-btn next" onclick="skipToDemo()">Skip to Demo</button>
+                    `
+                },
+                5: {
+                    icon: '⚠️',
+                    title: 'Content Design: Transparent Expectations',
+                    text: 'Custom schedules show upfront consequences: "Allow 2-3 extra days for approval." No surprises - builds trust through transparency.',
+                    actions: `
+                        <button class="content-btn skip" onclick="startActionTour()">Continue to Demo</button>
+                        <button class="content-btn next" onclick="skipToDemo()">Skip</button>
+                    `
+                }
+            };
+            
+            const stepContent = content[step];
+            return `
+                <div class="content-header">
+                    <span>${stepContent.icon}</span>
+                    <span>${stepContent.title}</span>
+                </div>
+                <div class="content-text">${stepContent.text}</div>
+                <div class="content-actions">${stepContent.actions}</div>
+            `;
+        }
+
+        function nextContentStep() {
+            const nextStep = currentContentStep + 1;
+            if (nextStep <= 5) {
+                // Show custom warning if going to step 5
+                if (nextStep === 5) {
+                    showCustomWarning();
+                    return;
+                }
+                showContentTooltip(nextStep);
+            } else {
+                startActionTour();
+            }
+        }
+
+        function showCustomWarning() {
+            // Temporarily select custom to show the warning
+            document.getElementById('frequencySelect').value = 'custom';
+            selectedFrequency = 'custom';
+            updateFormFields();
+            
+            // Show hotspot 5 with better visibility while keeping consistent styling
+            const hotspot5 = document.getElementById('hotspot-5');
+            hotspot5.style.display = 'flex';
+            hotspot5.style.zIndex = '200';
+            
+            setTimeout(() => {
+                showContentTooltip(5);
+            }, 800);
+        }
+
+        function skipToDemo() {
+            startActionTour();
+        }
+
+        function startActionTour() {
+            hideAllContentTooltips();
+            isInDemoPhase = true;
+            
+            // Reset to monthly for demo
+            document.getElementById('frequencySelect').value = 'monthly';
+            selectedFrequency = 'monthly';
+            updateFormFields();
+            
+            // Show demo indicators and start guided tour
+            document.getElementById('phase-indicator').style.display = 'block';
+            document.getElementById('phase-indicator').textContent = 'Phase 2: Workflow Demo';
+            
+            setTimeout(() => {
+                showFrequencyTour();
+            }, 1000);
+        }
+
+        function hideAllContentTooltips() {
+            document.querySelectorAll('.content-tooltip').forEach(tooltip => {
+                tooltip.remove();
+            });
+            document.querySelectorAll('.content-hotspot').forEach(hotspot => {
+                hotspot.style.display = 'none';
+            });
+        }
+
+        function showFrequencyTour() {
+            const overlay = document.getElementById('hotspot-overlay');
+            const tooltip = document.getElementById('frequency-tooltip');
+            const frequencyDropdown = document.getElementById('frequency-dropdown');
+            const demoIndicator = frequencyDropdown.querySelector('.demo-indicator');
+            
+            overlay.style.display = 'block';
+            frequencyDropdown.classList.add('hotspot-highlight');
+            demoIndicator.style.display = 'block';
+            
+            const rect = frequencyDropdown.getBoundingClientRect();
+            tooltip.style.left = `${rect.left + (rect.width / 2) - 140}px`;
+            tooltip.style.top = `${rect.bottom + 20}px`;
+            tooltip.style.display = 'block';
+
+            frequencyDropdown.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function closeTour() {
+            const overlay = document.getElementById('hotspot-overlay');
+            const tooltip = document.getElementById('frequency-tooltip');
+            const frequencyDropdown = document.getElementById('frequency-dropdown');
+            
+            overlay.style.display = 'none';
+            tooltip.style.display = 'none';
+            frequencyDropdown.classList.remove('hotspot-highlight');
+        }
+
+        function confirmMonthly() {
+            closeTour();
+            setTimeout(() => {
+                showContinueTour();
+            }, 1000);
+        }
+
+        function showContinueTour() {
+            const overlay = document.getElementById('hotspot-overlay');
+            const tooltip = document.getElementById('continue-tooltip');
+            const continueBtn = document.getElementById('continueBtn');
+            const indicator = document.getElementById('continue-indicator');
+            
+            overlay.style.display = 'block';
+            continueBtn.classList.add('demo-ready', 'hotspot-highlight');
+            indicator.style.display = 'flex';
+            
+            const rect = continueBtn.getBoundingClientRect();
+            tooltip.style.left = `${rect.left + (rect.width / 2) - 140}px`;
+            tooltip.style.top = `${rect.top - 100}px`;
+            tooltip.style.display = 'block';
+
+            continueBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function proceedToApprovers() {
+            closeContinueTour();
+            continueToStep4();
+        }
+
+        function closeContinueTour() {
+            const overlay = document.getElementById('hotspot-overlay');
+            const tooltip = document.getElementById('continue-tooltip');
+            const continueBtn = document.getElementById('continueBtn');
+            const indicator = document.getElementById('continue-indicator');
+            
+            overlay.style.display = 'none';
+            tooltip.style.display = 'none';
+            continueBtn.classList.remove('demo-ready', 'hotspot-highlight');
+            indicator.style.display = 'none';
+        }
+        
+        function continueToStep4() {
+            console.log('Continuing to Step 4...');
+            
+            const startDate = document.getElementById('startDate').value;
+            const sendDate = document.getElementById('sendDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            const frequencyData = {
+                frequency: selectedFrequency,
+                startDate: startDate,
+                sendDate: sendDate,
+                endDate: endDate,
+                endOption: selectedEndOption
+            };
+            
+            console.log('Frequency Data:', frequencyData);
+            
+            // Store data for next step
+            try {
+                localStorage.setItem('frequencyData', JSON.stringify(frequencyData));
+            } catch (error) {
+                window.demoFrequencyData = frequencyData;
+            }
+            
+            // Navigate to the approvers page
+            window.location.href = 'recurring-step4-approvers.html';
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Step 3 page loaded');
+            
+            // Set default start date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('startDate').value = today;
+            
+            // Frequency dropdown change handler
+            document.getElementById('frequencySelect').addEventListener('change', function(e) {
+                selectedFrequency = e.target.value;
+                updateFormFields();
+                
+                // Show continue tour if monthly is selected during demo
+                if (isInDemoPhase && selectedFrequency === 'monthly' && !document.getElementById('continueBtn').classList.contains('demo-ready')) {
+                    setTimeout(() => {
+                        showContinueTour();
+                    }, 500);
+                }
+            });
+            
+            // Radio button handlers
+            document.querySelectorAll('.radio-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const value = this.getAttribute('data-value');
+                    selectedEndOption = value;
+                    
+                    // Update radio button selection
+                    document.querySelectorAll('.radio-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    
+                    // Update actual radio input
+                    const radioInput = this.querySelector('input[type="radio"]');
+                    radioInput.checked = true;
+                    
+                    // Show/hide end date field
+                    const endDateField = document.getElementById('endDateField');
+                    if (value === 'specific') {
+                        endDateField.classList.remove('hidden');
+                    } else {
+                        endDateField.classList.add('hidden');
+                    }
+                });
+            });
+            
+            // Initialize form fields
+            updateFormFields();
+        });
+        
+        function updateFormFields() {
+            const startDateField = document.getElementById('startDateField');
+            const sendDateField = document.getElementById('sendDateField');
+            const endingOptions = document.getElementById('endingOptions');
+            const customWarning = document.getElementById('customWarning');
+            
+            if (selectedFrequency === 'daily') {
+                // For daily, show "Send on" instead of "Starting" and hide ending options
+                startDateField.classList.add('hidden');
+                sendDateField.classList.remove('hidden');
+                endingOptions.classList.add('hidden');
+            } else {
+                // For other frequencies, show normal fields
+                startDateField.classList.remove('hidden');
+                sendDateField.classList.add('hidden');
+                endingOptions.classList.remove('hidden');
+            }
+            
+            // Show/hide custom warning
+            if (selectedFrequency === 'custom') {
+                customWarning.classList.remove('hidden');
+            } else {
+                customWarning.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
