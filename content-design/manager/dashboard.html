@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truist Commercial Banking - AP Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Truist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.5;
+            color: #1a1a1a;
+            background: #f8f9fa;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 375px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .header {
+            background: white;
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .truist-logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .truist-icon {
+            width: 28px;
+            height: 28px;
+            background: #663399;
+            border-radius: 4px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .truist-icon::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .truist-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: #663399;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .notification-btn, .signoff-btn, .role-btn {
+            background: #f3f4f6;
+            border: none;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            position: relative;
+            font-family: inherit;
+        }
+        
+        .notification-btn {
+            width: 36px;
+        }
+        
+        .role-btn, .signoff-btn {
+            width: auto;
+            padding: 0 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #663399;
+        }
+        
+        .signoff-btn {
+            color: #1a1a1a;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 0 16px;
+        }
+        
+        .notification-btn:hover, .signoff-btn:hover, .role-btn:hover {
+            background: #e5e7eb;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #663399;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .notification-icon {
+            width: 18px;
+            height: 18px;
+            color: #4a5568;
+        }
+        
+        .greeting {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+        
+        .role-context {
+            font-size: 14px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+        
+        .content {
+            padding: 24px 16px;
+        }
+        
+        /* Success Banner Styles */
+        .success-banner {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .success-banner.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .success-icon {
+            background: #10b981;
+            color: white;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .success-content {
+            flex: 1;
+        }
+        
+        .success-text {
+            font-size: 14px;
+            color: #166534;
+            line-height: 1.4;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        
+        .success-subtext {
+            font-size: 12px;
+            color: #166534;
+            opacity: 0.8;
+        }
+        
+        .success-close {
+            background: none;
+            border: none;
+            color: #166534;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 4px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+        
+        .success-close:hover {
+            background: #dcfce7;
+        }
+        
+        .urgent-banner {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .urgent-icon {
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .urgent-content {
+            flex: 1;
+        }
+        
+        .urgent-text {
+            font-size: 14px;
+            color: #991b1b;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .urgent-subtext {
+            font-size: 12px;
+            color: #b91c1c;
+        }
+        
+        .approval-queue {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .queue-header {
+            padding: 20px 24px 16px 24px;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .queue-header:hover {
+            background: #faf8ff;
+        }
+        
+        .queue-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+        
+        .queue-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .queue-count {
+            background: #ef4444;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .queue-toggle {
+            color: #4a5568;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+        
+        .queue-toggle.expanded {
+            transform: rotate(180deg);
+        }
+        
+        .queue-content {
+            max-height: 1000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .queue-content.collapsed {
+            max-height: 0;
+        }
+        
+        .approval-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid #f9fafb;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .approval-item:hover {
+            background: #faf8ff;
+        }
+        
+        .approval-item:hover .approval-actions {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .approval-priority {
+            width: 4px;
+            height: 40px;
+            border-radius: 2px;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        .approval-priority.high {
+            background: #ef4444;
+        }
+        
+        .approval-priority.medium {
+            background: #f59e0b;
+        }
+        
+        .approval-priority.normal {
+            background: #10b981;
+        }
+        
+        .approval-content {
+            flex: 1;
+        }
+        
+        .approval-vendor {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 2px;
+        }
+        
+        .approval-detail {
+            font-size: 13px;
+            color: #4a5568;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        
+        .approval-urgency {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .approval-urgency.urgent {
+            color: #dc2626;
+        }
+        
+        .approval-urgency.normal {
+            color: #059669;
+        }
+        
+        .approval-amount {
+            font-size: 14px;
+            font-weight: 700;
+            color: #663399;
+            text-align: right;
+            margin-right: 16px;
+        }
+        
+        .approval-actions {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            background: white;
+            padding: 4px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            font-family: inherit;
+        }
+        
+        .review-btn {
+            background: #f3f4f6;
+            color: #374151;
+        }
+        
+        .review-btn:hover {
+            background: #e5e7eb;
+        }
+        
+        .menu-section {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid #f3f4f6;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .menu-item-content {
+            flex: 1;
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .menu-item:hover {
+            background: #faf8ff;
+        }
+        
+        .menu-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 2px;
+        }
+        
+        .menu-sublabel {
+            font-size: 13px;
+            color: #4a5568;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+        
+        .menu-arrow {
+            color: #9ca3af;
+            font-size: 16px;
+        }
+        
+        .bank-info {
+            text-align: center;
+            padding: 16px;
+            color: #4a5568;
+            font-size: 12px;
+            margin-bottom: 80px;
+            font-weight: 500;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 375px;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 12px 0 8px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 8px 12px;
+            border-radius: 12px;
+        }
+        
+        .nav-item.active {
+            background: #faf8ff;
+        }
+        
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            margin-bottom: 4px;
+            color: #4a5568;
+        }
+        
+        .nav-item.active .nav-icon {
+            color: #663399;
+        }
+        
+        .nav-label {
+            font-size: 11px;
+            color: #4a5568;
+            font-weight: 600;
+        }
+        
+        .nav-item.active .nav-label {
+            color: #663399;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-top">
+                <div class="truist-logo">
+                    <div class="truist-icon"></div>
+                    <div class="truist-text">Truist</div>
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn" title="Payment status updates and reminders">
+                        <svg class="notification-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="notification-badge">7</span>
+                    </button>
+                    <button class="signoff-btn">Sign off</button>
+                    <button class="role-btn" onclick="location.href='../index.html'">Switch Role</button>
+                </div>
+            </div>
+            <div class="greeting">Good morning, Sarah</div>
+            <div class="role-context">AP Manager • Finance Team</div>
+        </div>
+        
+        <div class="content">
+            <div id="successBanner" class="success-banner" style="display: none;">
+                <div class="success-icon">✓</div>
+                <div class="success-content">
+                    <div class="success-text" id="successText">Payment approved successfully</div>
+                    <div class="success-subtext" id="successSubtext">Forwarded to Finance Director for optional approval</div>
+                </div>
+                <button class="success-close" onclick="hideSuccessBanner()">×</button>
+            </div>
+            
+            <div class="urgent-banner">
+                <div class="urgent-icon">⏰</div>
+                <div class="urgent-content">
+                    <div class="urgent-text">2 high-priority approvals expire today</div>
+                    <div class="urgent-subtext">Downtown Property and Metro Insurance</div>
+                </div>
+            </div>
+            
+            <div class="approval-queue">
+                <div class="queue-header" onclick="toggleQueue()">
+                    <h2 class="queue-title">To be approved</h2>
+                    <div class="queue-controls">
+                        <span class="queue-count">7</span>
+                        <span class="queue-toggle expanded" id="queueToggle">▼</span>
+                    </div>
+                </div>
+                
+                <div class="queue-content" id="queueContent">
+                    <div class="approval-item" onclick="goToReviewPage('Downtown Property', '$8,500', 'Office Rent', 'Monthly recurring payment')">
+                        <div class="approval-priority high"></div>
+                        <div class="approval-content">
+                            <div class="approval-vendor">Downtown Property</div>
+                            <div class="approval-detail">Office Rent • Submitted by Alex K. • Due: Today</div>
+                            <div class="approval-urgency urgent">Expires in 4 hours</div>
+                        </div>
+                        <div class="approval-amount">$8,500</div>
+                        <div class="approval-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToReviewPage('Downtown Property', '$8,500', 'Office Rent', 'Monthly recurring payment')">Review</button>
+                        </div>
+                    </div>
+                    
+                    <div class="approval-item" onclick="goToReviewPage('Metro Insurance', '$12,750', 'Business Insurance', 'Monthly recurring payment')">
+                        <div class="approval-priority high"></div>
+                        <div class="approval-content">
+                            <div class="approval-vendor">Metro Insurance</div>
+                            <div class="approval-detail">Business Insurance • Submitted by Lisa M. • Due: Today</div>
+                            <div class="approval-urgency urgent">Expires in 6 hours</div>
+                        </div>
+                        <div class="approval-amount">$12,750</div>
+                        <div class="approval-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToReviewPage('Metro Insurance', '$12,750', 'Business Insurance', 'Monthly recurring payment')">Review</button>
+                        </div>
+                    </div>
+                    
+                    <div class="approval-item" onclick="goToReviewPage('Acme Corp Software', '$2,400', 'SaaS Subscription', 'Monthly software license')">
+                        <div class="approval-priority medium"></div>
+                        <div class="approval-content">
+                            <div class="approval-vendor">Acme Corp Software</div>
+                            <div class="approval-detail">SaaS Subscription • Submitted by Alex K. • Due: Feb 1</div>
+                            <div class="approval-urgency normal">Due in 2 days</div>
+                        </div>
+                        <div class="approval-amount">$2,400</div>
+                        <div class="approval-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToReviewPage('Acme Corp Software', '$2,400', 'SaaS Subscription', 'Monthly software license')">Review</button>
+                        </div>
+                    </div>
+                    
+                    <div class="approval-item" onclick="goToReviewPage('Office Supply Co', '$875', 'Monthly Supplies', 'Office supplies and materials')">
+                        <div class="approval-priority normal"></div>
+                        <div class="approval-content">
+                            <div class="approval-vendor">Office Supply Co</div>
+                            <div class="approval-detail">Monthly Supplies • Submitted by Jordan T. • Due: Feb 5</div>
+                            <div class="approval-urgency normal">Due in 5 days</div>
+                        </div>
+                        <div class="approval-amount">$875</div>
+                        <div class="approval-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToReviewPage('Office Supply Co', '$875', 'Monthly Supplies', 'Office supplies and materials')">Review</button>
+                        </div>
+                    </div>
+                    
+                    <div class="approval-item" onclick="goToReviewPage('TechFlow LLC', '$3,200', 'Consulting Services', 'Technical consulting services')">
+                        <div class="approval-priority normal"></div>
+                        <div class="approval-content">
+                            <div class="approval-vendor">TechFlow LLC</div>
+                            <div class="approval-detail">Consulting Services • Submitted by Maria S. • Due: Feb 7</div>
+                            <div class="approval-urgency normal">Due in 7 days</div>
+                        </div>
+                        <div class="approval-amount">$3,200</div>
+                        <div class="approval-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToReviewPage('TechFlow LLC', '$3,200', 'Consulting Services', 'Technical consulting services')">Review</button>
+                        </div>
+                    </div>
+                    
+                    <div class="approval-item" onclick="goToReviewPage('Global Tech Solutions', '$4,800', 'Software License', 'Annual software licensing')">
+                        <div class="approval-priority normal"></div>
+                        <div class="approval-content">
+                            <div class="approval-vendor">Global Tech Solutions</div>
+                            <div class="approval-detail">Software License • Submitted by Alex K. • Due: Feb 10</div>
+                            <div class="approval-urgency normal">Due in 10 days</div>
+                        </div>
+                        <div class="approval-amount">$4,800</div>
+                        <div class="approval-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToReviewPage('Global Tech Solutions', '$4,800', 'Software License', 'Annual software licensing')">Review</button>
+                        </div>
+                    </div>
+                    
+                    <div class="approval-item" onclick="goToReviewPage('City Utilities', '$1,650', 'Monthly Utilities', 'Electricity, water, and gas')">
+                        <div class="approval-priority normal"></div>
+                        <div class="approval-content">
+                            <div class="approval-vendor">City Utilities</div>
+                            <div class="approval-detail">Monthly Utilities • Submitted by Jordan T. • Due: Feb 12</div>
+                            <div class="approval-urgency normal">Due in 12 days</div>
+                        </div>
+                        <div class="approval-amount">$1,650</div>
+                        <div class="approval-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToReviewPage('City Utilities', '$1,650', 'Monthly Utilities', 'Electricity, water, gas')">Review</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-section">
+                <div class="menu-item" onclick="showComingSoon('Payment History')">
+                    <div class="menu-item-content">
+                        <div class="menu-label">View</div>
+                        <div class="menu-sublabel">All payment statuses, history, and audit trails</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+                <div class="menu-item" onclick="showComingSoon('Team Management')">
+                    <div class="menu-item-content">
+                        <div class="menu-label">Manage</div>
+                        <div class="menu-sublabel">Team permissions and approval workflows</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+                <div class="menu-item" onclick="showComingSoon('Help & Guides')">
+                    <div class="menu-item-content">
+                        <div class="menu-label">Learn</div>
+                        <div class="menu-sublabel">More about approvals, policies, and compliance</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+            </div>
+            
+            <div class="bank-info">
+                Truist Bank, N.A. Member FDIC.
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <div class="nav-item active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9,22 9,12 15,12 15,22"/>
+                </svg>
+                <div class="nav-label">Dashboard</div>
+            </div>
+            <div class="nav-item" onclick="showComingSoon('Payments')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+                <div class="nav-label">Payments</div>
+            </div>
+            <div class="nav-item" onclick="showComingSoon('Approvals')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20,6 9,17 4,12"/>
+                </svg>
+                <div class="nav-label">Approvals</div>
+            </div>
+            <div class="nav-item" onclick="showComingSoon('Reports')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v5h5"/>
+                    <path d="M21 21v-5h-5"/>
+                    <path d="M4 15l4-4 6 6 6-6"/>
+                </svg>
+                <div class="nav-label">Reports</div>
+            </div>
+            <div class="nav-item" onclick="showComingSoon('Help')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                    <path d="M12 17h.01"/>
+                </svg>
+                <div class="nav-label">Help</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function toggleQueue() {
+            const queueContent = document.getElementById('queueContent');
+            const queueToggle = document.getElementById('queueToggle');
+            
+            if (queueContent.classList.contains('collapsed')) {
+                queueContent.classList.remove('collapsed');
+                queueToggle.classList.add('expanded');
+            } else {
+                queueContent.classList.add('collapsed');
+                queueToggle.classList.remove('expanded');
+            }
+        }
+        
+        function goToReviewPage(vendor, amount, category, description) {
+            // Store the payment data for the review page
+            const paymentData = {
+                vendor: vendor,
+                amount: amount,
+                category: category,
+                description: description,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Store in window object for the review page to access
+            window.paymentReviewData = paymentData;
+            
+            // Navigate to the review page
+            window.location.href = 'approver-review-payment.html';
+        }
+        
+        function showComingSoon(feature) {
+            alert(`${feature} feature coming soon! This is a demo of the AP Manager dashboard.`);
+        }
+        
+        function hideSuccessBanner() {
+            const banner = document.getElementById('successBanner');
+            banner.classList.remove('show');
+            setTimeout(() => {
+                banner.style.display = 'none';
+            }, 300);
+        }
+        
+        // Check for approval results when returning from review page
+        function checkForApprovalResult() {
+            const actionData = window.paymentActionData;
+            if (actionData && actionData.action === 'approved') {
+                // Show success banner
+                const successBanner = document.getElementById('successBanner');
+                const successText = document.getElementById('successText');
+                const successSubtext = document.getElementById('successSubtext');
+                
+                successText.textContent = `Payment to ${actionData.vendor} approved`;
+                successSubtext.textContent = 'Forwarded to Finance Director for optional approval';
+                
+                successBanner.style.display = 'flex';
+                setTimeout(() => {
+                    successBanner.classList.add('show');
+                }, 100);
+                
+                // Remove item from queue
+                setTimeout(() => {
+                    removeFromQueue(actionData.vendor);
+                    
+                    // Clear the stored data
+                    window.paymentActionData = null;
+                    
+                    // After 3 seconds, show navigation back to role selection
+                    setTimeout(() => {
+                        if (confirm('Great! Payment approved by AP Manager.\n\nWould you like to continue the demo as Finance Director for optional approval?\n\nClick OK to return to role selection.')) {
+                            window.location.href = '../index.html';
+                        }
+                    }, 3000);
+                }, 1000);
+            }
+        }
+        
+        function removeFromQueue(vendorName) {
+            const approvalItems = document.querySelectorAll('.approval-item');
+            
+            approvalItems.forEach(item => {
+                const vendor = item.querySelector('.approval-vendor');
+                if (vendor && vendor.textContent.trim() === vendorName.trim()) {
+                    item.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(-100%)';
+                    
+                    setTimeout(() => {
+                        if (item.parentNode) {
+                            item.parentNode.removeChild(item);
+                        }
+                        updateQueueCount();
+                    }, 300);
+                }
+            });
+        }
+        
+        function updateQueueCount() {
+            const remainingItems = document.querySelectorAll('.approval-item').length;
+            const queueCount = document.querySelector('.queue-count');
+            const notificationBadge = document.querySelector('.notification-badge');
+            
+            if (queueCount) {
+                queueCount.textContent = remainingItems;
+            }
+            
+            if (notificationBadge) {
+                notificationBadge.textContent = remainingItems;
+            }
+            
+            if (remainingItems <= 5) {
+                const urgentBanner = document.querySelector('.urgent-banner');
+                if (urgentBanner) {
+                    urgentBanner.style.display = 'none';
+                }
+            }
+        }
+        
+        // Start with queue expanded and check for approval results
+        document.addEventListener('DOMContentLoaded', function() {
+            const queueToggle = document.getElementById('queueToggle');
+            queueToggle.classList.add('expanded');
+            
+            // Check for approval results from review page
+            checkForApprovalResult();
+        });
+    </script>
+</body>
+</html>

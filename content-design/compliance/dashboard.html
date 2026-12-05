@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truist Commercial Banking - Compliance Officer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Truist Trio', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.5;
+            color: #1a1a1a;
+            background: #f8f9fa;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 375px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .header {
+            background: white;
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .truist-logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .truist-icon {
+            width: 28px;
+            height: 28px;
+            background: #663399;
+            border-radius: 4px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .truist-icon::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: white;
+            transform: rotate(45deg);
+            position: absolute;
+            border-radius: 1px;
+        }
+        
+        .truist-icon::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #663399;
+            position: absolute;
+            border-radius: 1px;
+        }
+        
+        .truist-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #663399;
+            letter-spacing: 0.5px;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .notification-btn, .signoff-btn, .role-btn {
+            background: #f3f4f6;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .notification-btn:hover, .signoff-btn:hover, .role-btn:hover {
+            background: #e5e7eb;
+        }
+        
+        .signoff-btn, .role-btn {
+            width: auto;
+            padding: 0 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .role-btn {
+            font-size: 12px;
+            font-weight: 600;
+            color: #663399;
+            padding: 0 12px;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #f59e0b;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .greeting {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+        
+        .role-context {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        
+        .role-context:hover {
+            color: #663399;
+            text-decoration: underline;
+        }
+        
+        .content {
+            padding: 24px 16px;
+        }
+        
+        .urgent-banner {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .urgent-icon {
+            background: #f59e0b;
+            color: white;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .urgent-content {
+            flex: 1;
+        }
+        
+        .urgent-text {
+            font-size: 14px;
+            color: #92400e;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .urgent-subtext {
+            font-size: 12px;
+            color: #b45309;
+        }
+        
+        .risk-monitoring {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .queue-header {
+            padding: 20px 24px 16px 24px;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .queue-header:hover {
+            background: #fef7f0;
+        }
+        
+        .queue-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .queue-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .queue-count {
+            background: #f59e0b;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .queue-toggle {
+            color: #6b7280;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+        
+        .queue-toggle.expanded {
+            transform: rotate(180deg);
+        }
+        
+        .queue-content {
+            max-height: 1000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .queue-content.collapsed {
+            max-height: 0;
+        }
+        
+        .risk-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid #f9fafb;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .risk-item:hover {
+            background: #fef7f0;
+        }
+        
+        .risk-priority {
+            width: 4px;
+            height: 40px;
+            border-radius: 2px;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        .risk-priority.high {
+            background: #ef4444;
+        }
+        
+        .risk-priority.medium {
+            background: #f59e0b;
+        }
+        
+        .risk-priority.low {
+            background: #10b981;
+        }
+        
+        .risk-content {
+            flex: 1;
+        }
+        
+        .risk-description {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 2px;
+        }
+        
+        .risk-detail {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+        
+        .risk-category {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .risk-category.policy {
+            color: #92400e;
+        }
+        
+        .risk-category.threshold {
+            color: #dc2626;
+        }
+        
+        .risk-category.pattern {
+            color: #7c3aed;
+        }
+        
+        .menu-section {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid #f3f4f6;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .menu-item-content {
+            flex: 1;
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .menu-item:hover {
+            background: #faf8ff;
+        }
+        
+        .menu-label {
+            font-size: 16px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 2px;
+        }
+        
+        .menu-sublabel {
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+        
+        .menu-arrow {
+            color: #9ca3af;
+            font-size: 16px;
+        }
+        
+        .bank-info {
+            text-align: center;
+            padding: 16px;
+            color: #6b7280;
+            font-size: 12px;
+            margin-bottom: 80px;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 375px;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 12px 0 8px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 8px 12px;
+            border-radius: 12px;
+        }
+        
+        .nav-item.active {
+            background: #faf8ff;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+            color: #6b7280;
+        }
+        
+        .nav-item.active .nav-icon {
+            color: #663399;
+        }
+        
+        .nav-label {
+            font-size: 11px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .nav-item.active .nav-label {
+            color: #663399;
+        }
+        
+        .audit-badge {
+            position: relative;
+        }
+        
+        .risk-item:hover .risk-actions {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .risk-actions {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            background: white;
+            padding: 4px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+        
+        .review-btn {
+            background: #f3f4f6;
+            color: #374151;
+        }
+        
+        .review-btn:hover {
+            background: #e5e7eb;
+        }
+        
+        /* Success Banner Styles */
+        .success-banner {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .success-banner.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .success-icon {
+            background: #10b981;
+            color: white;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .success-content {
+            flex: 1;
+        }
+        
+        .success-text {
+            font-size: 14px;
+            color: #166534;
+            line-height: 1.4;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        
+        .success-subtext {
+            font-size: 12px;
+            color: #166534;
+            opacity: 0.8;
+        }
+        
+        .success-close {
+            background: none;
+            border: none;
+            color: #166534;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 4px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+        
+        .success-close:hover {
+            background: #dcfce7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-top">
+                <div class="truist-logo">
+                    <div class="truist-icon"></div>
+                    <div class="truist-text">Truist</div>
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn" title="Compliance alerts and audit deadlines">
+                        🔔
+                        <span class="notification-badge">7</span>
+                    </button>
+                    <button class="signoff-btn">Sign off</button>
+                    <button class="role-btn" onclick="location.href='../index.html'">Switch Role</button>
+                </div>
+            </div>
+            <div class="greeting">Good morning, Marcus</div>
+            <div class="role-context" title="View audit permissions and regulatory requirements">Compliance Officer • Risk Management</div>
+        </div>
+        
+        <div class="content">
+            <div id="successBanner" class="success-banner" style="display: none;">
+                <div class="success-icon">✓</div>
+                <div class="success-content">
+                    <div class="success-text" id="successText">Risk review completed</div>
+                    <div class="success-subtext" id="successSubtext">Compliance team notified</div>
+                </div>
+                <button class="success-close" onclick="hideSuccessBanner()">×</button>
+            </div>
+            
+            <div class="urgent-banner">
+                <div class="urgent-icon">🚨</div>
+                <div class="urgent-content">
+                    <div class="urgent-text">3 policy exceptions require review by 5 PM EST today</div>
+                    <div class="urgent-subtext">Downtown Property, Metro Insurance, TechFlow LLC</div>
+                </div>
+            </div>
+            
+            <div class="risk-monitoring">
+                <div class="queue-header" onclick="toggleQueue()">
+                    <h2 class="queue-title">Risk alerts</h2>
+                    <div class="queue-controls">
+                        <span class="queue-count">7</span>
+                        <span class="queue-toggle" id="queueToggle">▼</span>
+                    </div>
+                </div>
+                
+                <div class="queue-content" id="queueContent">
+                    <div class="risk-item" onclick="goToRiskReview('Unusual payment pattern detected', 'Downtown Property', 'Pattern Alert')">
+                        <div class="risk-priority high"></div>
+                        <div class="risk-content">
+                            <div class="risk-description">Unusual payment pattern detected</div>
+                            <div class="risk-detail">Downtown Property • $8,500 • 3x normal frequency</div>
+                            <div class="risk-category pattern">Pattern Alert</div>
+                        </div>
+                        <div class="risk-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToRiskReview('Unusual payment pattern detected', 'Downtown Property', 'Pattern Alert')">Review</button>
+                        </div>
+                    </div>
+                    
+                    <div class="risk-item" onclick="goToRiskReview('High-value payment pending dual approval', 'TechFlow LLC', 'Threshold')">
+                        <div class="risk-priority high"></div>
+                        <div class="risk-content">
+                            <div class="risk-description">High-value payment pending dual approval</div>
+                            <div class="risk-detail">TechFlow LLC • $75,000 • Single approval received</div>
+                            <div class="risk-category threshold">Threshold</div>
+                        </div>
+                        <div class="risk-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToRiskReview('High-value payment pending dual approval', 'TechFlow LLC', 'Threshold')">Review</button>
+                        </div>
+                    </div>
+                    
+                    <div class="risk-item" onclick="goToRiskReview('Custom recurrence requires documentation', 'Metro Insurance', 'Policy')">
+                        <div class="risk-priority medium"></div>
+                        <div class="risk-content">
+                            <div class="risk-description">Custom recurrence requires documentation</div>
+                            <div class="risk-detail">Metro Insurance • Bi-annual schedule • Missing justification</div>
+                            <div class="risk-category policy">Policy</div>
+                        </div>
+                        <div class="risk-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToRiskReview('Custom recurrence requires documentation', 'Metro Insurance', 'Policy')">Review</button>
+                        </div>
+                    </div>
+                    
+                    <div class="risk-item" onclick="goToRiskReview('Payment frequency above threshold', 'Acme Corp', 'Pattern Alert')">
+                        <div class="risk-priority medium"></div>
+                        <div class="risk-content">
+                            <div class="risk-description">Payment frequency above threshold</div>
+                            <div class="risk-detail">Acme Corp • 15 payments this month • 50% increase</div>
+                            <div class="risk-category pattern">Pattern Alert</div>
+                        </div>
+                        <div class="risk-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToRiskReview('Payment frequency above threshold', 'Acme Corp', 'Pattern Alert')">Review</button>
+                        </div>
+                    </div>
+                    
+                    <div class="risk-item" onclick="goToRiskReview('New vendor requires verification', 'Global Supplies Inc', 'Policy')">
+                        <div class="risk-priority low"></div>
+                        <div class="risk-content">
+                            <div class="risk-description">New vendor requires verification</div>
+                            <div class="risk-detail">Global Supplies Inc • First payment • $3,200</div>
+                            <div class="risk-category policy">Policy</div>
+                        </div>
+                        <div class="risk-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToRiskReview('New vendor requires verification', 'Global Supplies Inc', 'Policy')">Review</button>
+                        </div>
+                    </div>
+                    
+                    <div class="risk-item" onclick="goToRiskReview('Late approval notification', 'Office Supply Co', 'Threshold')">
+                        <div class="risk-priority low"></div>
+                        <div class="risk-content">
+                            <div class="risk-description">Late approval notification</div>
+                            <div class="risk-detail">Office Supply Co • Approved 2 hours past deadline</div>
+                            <div class="risk-category threshold">Threshold</div>
+                        </div>
+                        <div class="risk-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToRiskReview('Late approval notification', 'Office Supply Co', 'Threshold')">Review</button>
+                        </div>
+                    </div>
+                    
+                    <div class="risk-item" onclick="goToRiskReview('Weekend payment scheduling', 'City Utilities', 'Pattern Alert')">
+                        <div class="risk-priority low"></div>
+                        <div class="risk-content">
+                            <div class="risk-description">Weekend payment scheduling</div>
+                            <div class="risk-detail">City Utilities • Scheduled for Saturday processing</div>
+                            <div class="risk-category pattern">Pattern Alert</div>
+                        </div>
+                        <div class="risk-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn review-btn" onclick="goToRiskReview('Weekend payment scheduling', 'City Utilities', 'Pattern Alert')">Review</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-section">
+                <div class="menu-item" onclick="showComingSoon('Compliance Reports')">
+                    <div class="menu-item-content">
+                        <div class="menu-label">View</div>
+                        <div class="menu-sublabel">All transactions, audit trails, and compliance reports</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+                <div class="menu-item" onclick="showComingSoon('Risk Policies')">
+                    <div class="menu-item-content">
+                        <div class="menu-label">Manage</div>
+                        <div class="menu-sublabel">Risk policies and monitoring thresholds</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+                <div class="menu-item" onclick="showComingSoon('Compliance Help')">
+                    <div class="menu-item-content">
+                        <div class="menu-label">Learn</div>
+                        <div class="menu-sublabel">More about compliance, regulations, and risk management</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+            </div>
+            
+            <div class="bank-info">
+                Truist Bank, N.A. Member FDIC.
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <div class="nav-item active">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Dashboard</div>
+            </div>
+            <div class="nav-item" onclick="showComingSoon('Risk Monitor')">
+                <div class="nav-icon">🔍</div>
+                <div class="nav-label">Monitor</div>
+            </div>
+            <div class="nav-item" onclick="showComingSoon('Audit')">
+                <div class="nav-icon audit-badge">📋</div>
+                <div class="nav-label">Audit</div>
+            </div>
+            <div class="nav-item" onclick="showComingSoon('Reports')">
+                <div class="nav-icon">📊</div>
+                <div class="nav-label">Reports</div>
+            </div>
+            <div class="nav-item" onclick="showComingSoon('Settings')">
+                <div class="nav-icon">⚙️</div>
+                <div class="nav-label">Settings</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // In-memory storage for risk actions
+        window.riskActionData = null;
+        
+        function toggleQueue() {
+            const queueContent = document.getElementById('queueContent');
+            const queueToggle = document.getElementById('queueToggle');
+            
+            if (queueContent.classList.contains('collapsed')) {
+                queueContent.classList.remove('collapsed');
+                queueToggle.classList.add('expanded');
+            } else {
+                queueContent.classList.add('collapsed');
+                queueToggle.classList.remove('expanded');
+            }
+        }
+        
+        function goToRiskReview(riskDescription, vendor, category) {
+            // Store the risk data for the review page
+            const riskData = {
+                description: riskDescription,
+                vendor: vendor,
+                category: category,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Store in window object for the review page to access
+            window.riskReviewData = riskData;
+            
+            // Navigate to the risk review page
+            window.location.href = 'risk-review.html';
+        }
+        
+        function showComingSoon(feature) {
+            alert(`${feature} feature coming soon! This is a demo of the Compliance Officer dashboard.`);
+        }
+        
+        function hideSuccessBanner() {
+            const banner = document.getElementById('successBanner');
+            banner.classList.remove('show');
+            setTimeout(() => {
+                banner.style.display = 'none';
+            }, 300);
+        }
+        
+        // Start with queue expanded by default
+        document.addEventListener('DOMContentLoaded', function() {
+            const queueToggle = document.getElementById('queueToggle');
+            queueToggle.classList.add('expanded');
+            
+            // Check for risk action results
+            checkForRiskActionResult();
+        });
+        
+        function checkForRiskActionResult() {
+            const actionData = window.riskActionData;
+            if (actionData) {
+                showSuccessBanner(actionData);
+                
+                // Clear the stored data
+                window.riskActionData = null;
+                
+                // Remove the processed item from queue (simulate)
+                removeFromQueue(actionData.vendor);
+            }
+        }
+        
+        function showSuccessBanner(data) {
+            const banner = document.getElementById('successBanner');
+            const successText = document.getElementById('successText');
+            const successSubtext = document.getElementById('successSubtext');
+            
+            let message = '';
+            let submessage = '';
+            
+            switch(data.action) {
+                case 'risk_approved':
+                    message = `Risk review completed for ${data.vendor}`;
+                    submessage = `Decision: ${data.decision}`;
+                    break;
+                case 'risk_escalated':
+                    message = `Risk escalated for ${data.vendor}`;
+                    submessage = 'Senior compliance team notified';
+                    break;
+                case 'investigation_requested':
+                    message = `Investigation requested for ${data.vendor}`;
+                    submessage = 'Audit team will review';
+                    break;
+            }
+            
+            successText.textContent = message;
+            successSubtext.textContent = submessage;
+            
+            // Make sure banner is visible
+            banner.style.display = 'flex';
+            
+            // Force a reflow to ensure the display change takes effect
+            banner.offsetHeight;
+            
+            // Add the show class
+            banner.classList.add('show');
+            
+            // Auto-hide after 8 seconds
+            setTimeout(() => {
+                hideSuccessBanner();
+            }, 8000);
+        }
+        
+        function removeFromQueue(vendorName) {
+            // Find and remove the risk item from the queue
+            const riskItems = document.querySelectorAll('.risk-item');
+            let itemFound = false;
+            
+            riskItems.forEach(item => {
+                const detail = item.querySelector('.risk-detail');
+                if (detail && detail.textContent.includes(vendorName)) {
+                    itemFound = true;
+                    item.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(-100%)';
+                    
+                    setTimeout(() => {
+                        if (item.parentNode) {
+                            item.parentNode.removeChild(item);
+                        }
+                        updateQueueCount();
+                    }, 300);
+                }
+            });
+            
+            if (!itemFound) {
+                console.log('Risk item not found in queue:', vendorName);
+                updateQueueCount();
+            }
+        }
+        
+        function updateQueueCount() {
+            const remainingItems = document.querySelectorAll('.risk-item').length;
+            const queueCount = document.querySelector('.queue-count');
+            
+            console.log('Updating risk queue count to:', remainingItems);
+            
+            if (queueCount) {
+                queueCount.textContent = remainingItems;
+            }
+            
+            // Update notification badge
+            const notificationBadge = document.querySelector('.notification-badge');
+            if (notificationBadge) {
+                notificationBadge.textContent = remainingItems;
+            }
+            
+            // If no items left, hide urgent banner
+            if (remainingItems === 0) {
+                const urgentBanner = document.querySelector('.urgent-banner');
+                if (urgentBanner) {
+                    urgentBanner.style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
